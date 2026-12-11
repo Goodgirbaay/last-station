@@ -1,23 +1,27 @@
 package station.structures;
 
-import station.interfaces.LinkedListADT;
 import java.util.NoSuchElementException;
+import station.interfaces.LinkedListADT;
 
 /**
  * A singly linked list implementation for storing wagon nodes.
  *
- * <p>The list maintains references to its first and last nodes,
+ * <p>
+ * The list maintains references to its first and last nodes,
  * along with its current number of elements. This allows constant-time
- * insertion at both ends and removal from the beginning.</p>
+ * insertion at both ends and removal from the beginning.
+ * </p>
  *
- * <p>Nodes must be detached from any existing chain before insertion.
+ * <p>
+ * Nodes must be detached from any existing chain before insertion.
  * The caller is responsible for ensuring that a node does not belong
- * to another list or already exist in this list.</p>
+ * to another list or already exist in this list.
+ * </p>
  *
  * @implNote
- * The implementation uses three internal fields:
- * {@code head}, {@code tail}, and {@code size}.
- * These fields must remain consistent after every operation.
+ *           The implementation uses three internal fields:
+ *           {@code head}, {@code tail}, and {@code size}.
+ *           These fields must remain consistent after every operation.
  */
 public class WagonLinkedList implements LinkedListADT {
 
@@ -74,7 +78,9 @@ public class WagonLinkedList implements LinkedListADT {
     /**
      * Removes and returns the first node in the list.
      *
-     * <p>The removed node is detached from the remaining chain.</p>
+     * <p>
+     * The removed node is detached from the remaining chain.
+     * </p>
      *
      * @return the removed wagon node
      * @throws NoSuchElementException if the list is empty
@@ -156,8 +162,10 @@ public class WagonLinkedList implements LinkedListADT {
     /**
      * Removes all nodes and detaches them from the chain.
      *
-     * <p>After this operation, the list contains no nodes,
-     * and its head, tail, and size fields are reset.</p>
+     * <p>
+     * After this operation, the list contains no nodes,
+     * and its head, tail, and size fields are reset.
+     * </p>
      */
     @Override
     public void clear() {

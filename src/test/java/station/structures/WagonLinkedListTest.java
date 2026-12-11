@@ -3,8 +3,10 @@ package station.structures;
 /**
  * Manual test suite for the WagonLinkedList implementation.
  *
- * <p>Each test verifies a specific behavior or edge case.
- * The program throws an AssertionError if any test fails.</p>
+ * <p>
+ * Each test verifies a specific behavior or edge case.
+ * The program throws an AssertionError if any test fails.
+ * </p>
  */
 public class WagonLinkedListTest {
 
@@ -112,8 +114,7 @@ public class WagonLinkedListTest {
         expectException(
                 java.util.NoSuchElementException.class,
                 list::removeFirst,
-                "Removing from an empty list must throw NoSuchElementException."
-        );
+                "Removing from an empty list must throw NoSuchElementException.");
     }
 
     private static void testIndexOf() {
@@ -168,14 +169,12 @@ public class WagonLinkedListTest {
         expectException(
                 NullPointerException.class,
                 () -> list.addFirst(null),
-                "addFirst must reject null."
-        );
+                "addFirst must reject null.");
 
         expectException(
                 NullPointerException.class,
                 () -> list.addLast(null),
-                "addLast must reject null."
-        );
+                "addLast must reject null.");
 
         check(list.isEmpty(), "Failed insertion must not modify the list.");
     }
@@ -185,8 +184,7 @@ public class WagonLinkedListTest {
      */
     private static void checkSequence(
             WagonLinkedList list,
-            WagonNode... expected
-    ) {
+            WagonNode... expected) {
         WagonNode current = list.peekFirst();
 
         for (WagonNode node : expected) {
@@ -213,8 +211,7 @@ public class WagonLinkedListTest {
     private static void expectException(
             Class<? extends Throwable> expected,
             Runnable operation,
-            String message
-    ) {
+            String message) {
         try {
             operation.run();
         } catch (Throwable actual) {
@@ -224,8 +221,7 @@ public class WagonLinkedListTest {
 
             throw new AssertionError(
                     message + " Actual exception: " + actual.getClass().getName(),
-                    actual
-            );
+                    actual);
         }
 
         throw new AssertionError(message + " No exception was thrown.");
