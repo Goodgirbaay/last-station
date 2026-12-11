@@ -1,25 +1,25 @@
 package station.interfaces;
 
-import station.structures.WagonNode;
 import java.util.NoSuchElementException;
+import station.structures.WagonNode;
 
 /**
  * Defines the operations of a bounded stack for storing wagon nodes.
  *
  * <p>
- * The stack is subject to both a maximum number of wagons and
- * a maximum total weight.
+ * The stack is subject to both a maximum number of wagons and a maximum total
+ * weight.
  * </p>
  */
 public interface WagonStackADT {
 
     /**
-     * Adds a wagon to the top of the stack if both capacity constraints
-     * are satisfied.
+     * Adds a wagon to the top of the stack if both capacity constraints are
+     * satisfied.
      *
      * @param wagon the detached wagon node to add
-     * @return true if the wagon was successfully added; false if
-     *         either capacity limit would be exceeded
+     * @return true if the wagon was successfully added; false if either
+     * capacity limit would be exceeded
      * @throws NullPointerException if wagon is null
      */
     boolean push(WagonNode wagon);
@@ -40,8 +40,8 @@ public interface WagonStackADT {
     WagonNode peek();
 
     /**
-     * Checks whether a wagon can be added without exceeding either
-     * capacity constraint.
+     * Checks whether a wagon can be added without exceeding either capacity
+     * constraint.
      *
      * @param wagon the detached wagon node to check
      * @return true if the wagon fits within the remaining capacity

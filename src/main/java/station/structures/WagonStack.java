@@ -1,4 +1,3 @@
-
 package station.structures;
 
 import station.interfaces.WagonStackADT;
@@ -6,9 +5,10 @@ import station.interfaces.WagonStackADT;
 /**
  * Implements a bounded stack for storing wagon nodes.
  *
- * <p>The stack enforces both a maximum wagon count and a maximum
- * combined weight. It uses a linked list internally, with the first
- * node representing the top of the stack.</p>
+ * <p>
+ * The stack enforces both a maximum wagon count and a maximum combined weight.
+ * It uses a linked list internally, with the first node representing the top of
+ * the stack.</p>
  */
 public class WagonStack implements WagonStackADT {
 
@@ -43,19 +43,18 @@ public class WagonStack implements WagonStackADT {
         this.currentWeight = 0;
     }
 
-
     /**
-     * Adds a wagon to the top of the stack if both capacity constraints
-     * are satisfied.
+     * Adds a wagon to the top of the stack if both capacity constraints are
+     * satisfied.
      *
      * @param wagon the detached wagon node to add
-     * @return true if the wagon was successfully added; false if
-     * either capacity limit would be exceeded
+     * @return true if the wagon was successfully added; false if either
+     * capacity limit would be exceeded
      * @throws NullPointerException if wagon is null
      */
     @Override
     public boolean push(WagonNode wagon) {
-        if(!canPush(wagon)) {
+        if (!canPush(wagon)) {
             return false;
         }
 
@@ -91,8 +90,8 @@ public class WagonStack implements WagonStackADT {
     }
 
     /**
-     * Checks whether a wagon can be added without exceeding either
-     * capacity constraint.
+     * Checks whether a wagon can be added without exceeding either capacity
+     * constraint.
      *
      * @param wagon the detached wagon node to check
      * @return true if the wagon fits within the remaining capacity

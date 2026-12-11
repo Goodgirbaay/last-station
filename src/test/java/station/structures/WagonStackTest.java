@@ -5,8 +5,9 @@ import java.util.NoSuchElementException;
 /**
  * Tests the functionality and capacity constraints of WagonStack.
  *
- * <p>This test class uses custom assertions and does not require
- * an external testing framework.</p>
+ * <p>
+ * This test class uses custom assertions and does not require an external
+ * testing framework.</p>
  */
 public class WagonStackTest {
 
@@ -316,7 +317,7 @@ public class WagonStackTest {
             check(
                     expectedType.isInstance(actual),
                     message + " Expected " + expectedType.getSimpleName()
-                            + " but got " + actual.getClass().getSimpleName() + "."
+                    + " but got " + actual.getClass().getSimpleName() + "."
             );
             return;
         }

@@ -4,8 +4,8 @@ package station.structures;
  * Manual test suite for the WagonLinkedList implementation.
  *
  * <p>
- * Each test verifies a specific behavior or edge case.
- * The program throws an AssertionError if any test fails.
+ * Each test verifies a specific behavior or edge case. The program throws an
+ * AssertionError if any test fails.
  * </p>
  */
 public class WagonLinkedListTest {

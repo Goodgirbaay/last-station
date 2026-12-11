@@ -4,10 +4,9 @@ package station.structures;
  * Represents a wagon as a node in a singly linked data structure.
  *
  * <p>
- * Each node stores an immutable wagon ID and weight, along with
- * a reference to the next node in the chain. The node's link can be
- * updated by data structures within this package to support insertion,
- * removal, and transfer operations.
+ * Each node stores an immutable wagon ID and weight, along with a reference to
+ * the next node in the chain. The node's link can be updated by data structures
+ * within this package to support insertion, removal, and transfer operations.
  * </p>
  *
  * <p>
@@ -23,7 +22,7 @@ public class WagonNode {
     /**
      * Creates a wagon node with the specified ID and weight.
      *
-     * @param id     the unique identifier of the wagon; must be positive
+     * @param id the unique identifier of the wagon; must be positive
      * @param weight the weight of the wagon; must be positive
      * @throws IllegalArgumentException if id or weight is not positive
      */

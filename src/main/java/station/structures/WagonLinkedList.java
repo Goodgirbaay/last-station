@@ -7,21 +7,20 @@ import station.interfaces.LinkedListADT;
  * A singly linked list implementation for storing wagon nodes.
  *
  * <p>
- * The list maintains references to its first and last nodes,
- * along with its current number of elements. This allows constant-time
- * insertion at both ends and removal from the beginning.
+ * The list maintains references to its first and last nodes, along with its
+ * current number of elements. This allows constant-time insertion at both ends
+ * and removal from the beginning.
  * </p>
  *
  * <p>
- * Nodes must be detached from any existing chain before insertion.
- * The caller is responsible for ensuring that a node does not belong
- * to another list or already exist in this list.
+ * Nodes must be detached from any existing chain before insertion. The caller
+ * is responsible for ensuring that a node does not belong to another list or
+ * already exist in this list.
  * </p>
  *
- * @implNote
- *           The implementation uses three internal fields:
- *           {@code head}, {@code tail}, and {@code size}.
- *           These fields must remain consistent after every operation.
+ * @implNote The implementation uses three internal fields: {@code head},
+ * {@code tail}, and {@code size}. These fields must remain consistent after
+ * every operation.
  */
 public class WagonLinkedList implements LinkedListADT {
 
@@ -119,8 +118,8 @@ public class WagonLinkedList implements LinkedListADT {
      * Returns the index of the first node with the specified wagon ID.
      *
      * @param id the ID of the wagon to search for
-     * @return the zero-based index of the matching node,
-     *         or -1 if no matching node exists
+     * @return the zero-based index of the matching node, or -1 if no matching
+     * node exists
      */
     @Override
     public int indexOf(long id) {
@@ -163,8 +162,8 @@ public class WagonLinkedList implements LinkedListADT {
      * Removes all nodes and detaches them from the chain.
      *
      * <p>
-     * After this operation, the list contains no nodes,
-     * and its head, tail, and size fields are reset.
+     * After this operation, the list contains no nodes, and its head, tail, and
+     * size fields are reset.
      * </p>
      */
     @Override
