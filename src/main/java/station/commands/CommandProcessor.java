@@ -10,11 +10,15 @@ import station.ui.StationRenderer;
 /**
  * Parses, validates, and dispatches railway station commands.
  *
- * <p>The processor delegates station operations to StationEngine
- * and uses StationRenderer to generate terminal output.</p>
+ * <p>
+ * The processor delegates station operations to StationEngine
+ * and uses StationRenderer to generate terminal output.
+ * </p>
  *
- * <p>Syntax errors are reported through the station engine so that
- * every rejected command is recorded exactly once.</p>
+ * <p>
+ * Syntax errors are reported through the station engine so that
+ * every rejected command is recorded exactly once.
+ * </p>
  */
 public class CommandProcessor {
 
@@ -26,7 +30,7 @@ public class CommandProcessor {
     /**
      * Creates a command processor for the specified station.
      *
-     * @param engine the station engine
+     * @param engine   the station engine
      * @param renderer the dashboard renderer
      * @throws NullPointerException if either dependency is null
      */
@@ -56,7 +60,7 @@ public class CommandProcessor {
      * @return the result message or rendered dashboard
      *
      * @implNote Parsing takes O(L) time, where L is the command length.
-     * The overall complexity depends on the dispatched operation.
+     *           The overall complexity depends on the dispatched operation.
      */
     public String process(String commandLine) {
 
@@ -82,8 +86,7 @@ public class CommandProcessor {
             case "ENQ":
                 if (!hasExpectedArgumentCount(tokens, 2)) {
                     return reject(
-                            "ENQ requires exactly 2 arguments: ENQ <id> <weight>."
-                    );
+                            "ENQ requires exactly 2 arguments: ENQ <id> <weight>.");
                 }
 
                 return processEnqueue(tokens);
@@ -123,8 +126,7 @@ public class CommandProcessor {
             case "FIND":
                 if (!hasExpectedArgumentCount(tokens, 1)) {
                     return reject(
-                            "FIND requires exactly 1 argument: FIND <id>."
-                    );
+                            "FIND requires exactly 1 argument: FIND <id>.");
                 }
 
                 return processFind(tokens);
@@ -136,8 +138,7 @@ public class CommandProcessor {
 
                 return renderer.display(
                         engine.getSnapshot(),
-                        engine.getLastStatusMessage()
-                );
+                        engine.getLastStatusMessage());
 
             case "HELP":
                 if (!hasExpectedArgumentCount(tokens, 0)) {
@@ -173,7 +174,7 @@ public class CommandProcessor {
      * Checks whether a command contains exactly the expected number
      * of arguments.
      *
-     * @param tokens the command tokens, including the keyword
+     * @param tokens            the command tokens, including the keyword
      * @param expectedArguments the required number of arguments
      * @return true if the argument count matches; false otherwise
      *
@@ -220,8 +221,7 @@ public class CommandProcessor {
         } catch (NumberFormatException ex) {
 
             return reject(
-                    "ENQ rejected: ID and weight must be valid long integers."
-            );
+                    "ENQ rejected: ID and weight must be valid long integers.");
         }
     }
 
@@ -240,8 +240,7 @@ public class CommandProcessor {
         } catch (NumberFormatException ex) {
 
             return reject(
-                    "FIND rejected: ID must be a valid long integer."
-            );
+                    "FIND rejected: ID must be a valid long integer.");
         }
 
         WagonSearchResult result = engine.find(id);
@@ -268,39 +267,39 @@ public class CommandProcessor {
     private String showHelp() {
 
         return """
-            ===================== COMMAND REFERENCE =====================
+                ===================== COMMAND REFERENCE =====================
 
-            ENQ <id> <weight>
-                Add a new wagon to the input queue.
+                ENQ <id> <weight>
+                    Add a new wagon to the input queue.
 
-            PUSH
-                Move the first input wagon to the top of the siding stack.
+                PUSH
+                    Move the first input wagon to the top of the siding stack.
 
-            POP
-                Move the top siding wagon to the output queue.
+                POP
+                    Move the top siding wagon to the output queue.
 
-            BYPASS
-                Move the first input wagon directly to the output queue.
+                BYPASS
+                    Move the first input wagon directly to the output queue.
 
-            DEQ
-                Remove the first wagon from the output queue.
+                DEQ
+                    Remove the first wagon from the output queue.
 
-            FIND <id>
-                Search for a wagon across all station sections.
+                FIND <id>
+                    Search for a wagon across all station sections.
 
-            SHOW
-                Display the complete station dashboard.
+                SHOW
+                    Display the complete station dashboard.
 
-            COMPRESS
-                Compress the event log using Huffman coding.
+                COMPRESS
+                    Compress the event log using Huffman coding.
 
-            HELP
-                Display this command reference.
+                HELP
+                    Display this command reference.
 
-            EXIT
-                Shut down the station and remove all remaining wagons.
+                EXIT
+                    Shut down the station and remove all remaining wagons.
 
-            ==============================================================
-            """;
+                ==============================================================
+                """;
     }
 }

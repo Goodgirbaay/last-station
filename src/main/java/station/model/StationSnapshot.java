@@ -6,12 +6,16 @@ import java.util.Objects;
 /**
  * Represents an immutable snapshot of the railway station state.
  *
- * <p>The snapshot stores the IDs and weights of wagons in all three
- * station sections, along with the current siding capacity information.</p>
+ * <p>
+ * The snapshot stores the IDs and weights of wagons in all three
+ * station sections, along with the current siding capacity information.
+ * </p>
  *
- * <p>All wagon information is stored as primitive arrays rather than
+ * <p>
+ * All wagon information is stored as primitive arrays rather than
  * node references, ensuring that subsequent changes to the station
- * do not affect an existing snapshot.</p>
+ * do not affect an existing snapshot.
+ * </p>
  */
 public class StationSnapshot {
     private final long[] inputIds;
@@ -30,19 +34,23 @@ public class StationSnapshot {
     /**
      * Creates an immutable snapshot of the station's current state.
      *
-     * @param inputIds IDs of wagons in the input queue, from front to rear
-     * @param inputWeights weights of wagons in the input queue
-     * @param sidingIds IDs of wagons in the siding stack, from top to bottom
-     * @param sidingWeights weights of wagons in the siding stack
-     * @param outputIds IDs of wagons in the output queue, from front to rear
-     * @param outputWeights weights of wagons in the output queue
-     * @param sidingMaxWagons maximum number of wagons allowed in the siding
-     * @param sidingMaxWeight maximum combined weight allowed in the siding
+     * @param inputIds            IDs of wagons in the input queue, from front to
+     *                            rear
+     * @param inputWeights        weights of wagons in the input queue
+     * @param sidingIds           IDs of wagons in the siding stack, from top to
+     *                            bottom
+     * @param sidingWeights       weights of wagons in the siding stack
+     * @param outputIds           IDs of wagons in the output queue, from front to
+     *                            rear
+     * @param outputWeights       weights of wagons in the output queue
+     * @param sidingMaxWagons     maximum number of wagons allowed in the siding
+     * @param sidingMaxWeight     maximum combined weight allowed in the siding
      * @param sidingCurrentWeight current combined weight of the siding
      *
-     * @throws NullPointerException if any array is null
+     * @throws NullPointerException     if any array is null
      * @throws IllegalArgumentException if array lengths are inconsistent,
-     *         wagon data is invalid, or siding capacity values are inconsistent
+     *                                  wagon data is invalid, or siding capacity
+     *                                  values are inconsistent
      */
     public StationSnapshot(
             long[] inputIds,
@@ -68,27 +76,23 @@ public class StationSnapshot {
 
         if (sidingMaxWagons <= 0) {
             throw new IllegalArgumentException(
-                    "Maximum number of siding wagons must be positive."
-            );
+                    "Maximum number of siding wagons must be positive.");
         }
 
         if (sidingMaxWeight <= 0) {
             throw new IllegalArgumentException(
-                    "Maximum siding weight must be positive."
-            );
+                    "Maximum siding weight must be positive.");
         }
 
         if (sidingIds.length > sidingMaxWagons) {
             throw new IllegalArgumentException(
-                    "Siding wagon count exceeds its maximum capacity."
-            );
+                    "Siding wagon count exceeds its maximum capacity.");
         }
 
         if (sidingCurrentWeight < 0 ||
                 sidingCurrentWeight > sidingMaxWeight) {
             throw new IllegalArgumentException(
-                    "Current siding weight is outside the allowed capacity."
-            );
+                    "Current siding weight is outside the allowed capacity.");
         }
 
         long calculatedWeight = 0;
@@ -96,8 +100,7 @@ public class StationSnapshot {
         for (long weight : sidingWeights) {
             if (weight > sidingMaxWeight - calculatedWeight) {
                 throw new IllegalArgumentException(
-                        "Siding wagon weights exceed the maximum capacity."
-                );
+                        "Siding wagon weights exceed the maximum capacity.");
             }
 
             calculatedWeight += weight;
@@ -105,8 +108,7 @@ public class StationSnapshot {
 
         if (calculatedWeight != sidingCurrentWeight) {
             throw new IllegalArgumentException(
-                    "Current siding weight does not match the wagon weights."
-            );
+                    "Current siding weight does not match the wagon weights.");
         }
 
         this.inputIds = inputIds.clone();
@@ -126,11 +128,11 @@ public class StationSnapshot {
     /**
      * Validates the IDs and weights of a station section.
      *
-     * @param ids wagon IDs in the section
-     * @param weights corresponding wagon weights
+     * @param ids         wagon IDs in the section
+     * @param weights     corresponding wagon weights
      * @param sectionName name of the section being validated
      * @throws IllegalArgumentException if array lengths differ or
-     *         any ID or weight is not positive
+     *                                  any ID or weight is not positive
      */
     private static void validateSection(
             long[] ids,
@@ -139,26 +141,21 @@ public class StationSnapshot {
 
         if (ids.length != weights.length) {
             throw new IllegalArgumentException(
-                    sectionName + ": ID and weight array lengths must match."
-            );
+                    sectionName + ": ID and weight array lengths must match.");
         }
 
         for (int i = 0; i < ids.length; i++) {
             if (ids[i] <= 0) {
                 throw new IllegalArgumentException(
-                        sectionName + ": Wagon IDs must be positive."
-                );
+                        sectionName + ": Wagon IDs must be positive.");
             }
 
             if (weights[i] <= 0) {
                 throw new IllegalArgumentException(
-                        sectionName + ": Wagon weights must be positive."
-                );
+                        sectionName + ": Wagon weights must be positive.");
             }
         }
     }
-
-
 
     /**
      * Returns a copy of the wagon IDs in the input queue,

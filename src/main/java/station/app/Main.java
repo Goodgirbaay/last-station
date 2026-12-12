@@ -12,8 +12,10 @@ import java.util.Locale;
 /**
  * Entry point of the railway station application.
  *
- * <p>Reads station configuration, initializes the application
- * components, and manages the interactive command loop.</p>
+ * <p>
+ * Reads station configuration, initializes the application
+ * components, and manages the interactive command loop.
+ * </p>
  */
 public final class Main {
 
@@ -32,8 +34,7 @@ public final class Main {
 
             Integer maxWagons = readPositiveInt(
                     scanner,
-                    "Enter maximum siding wagon count (m): "
-            );
+                    "Enter maximum siding wagon count (m): ");
 
             if (maxWagons == null) {
                 return;
@@ -41,20 +42,17 @@ public final class Main {
 
             Long maxWeight = readPositiveLong(
                     scanner,
-                    "Enter maximum siding weight (W): "
-            );
+                    "Enter maximum siding weight (W): ");
 
             if (maxWeight == null) {
                 return;
             }
 
-            StationEngine engine =
-                    new StationEngine(maxWagons, maxWeight);
+            StationEngine engine = new StationEngine(maxWagons, maxWeight);
 
             StationRenderer renderer = new StationRenderer();
 
-            CommandProcessor processor =
-                    new CommandProcessor(engine, renderer);
+            CommandProcessor processor = new CommandProcessor(engine, renderer);
 
             clearScreen();
             displayDashboard(engine, renderer);
@@ -95,12 +93,13 @@ public final class Main {
         }
     }
 
-
     /**
      * Clears the terminal screen.
      *
-     * <p>Uses the Windows CLS command on Windows systems
-     * and ANSI escape sequences on other platforms.</p>
+     * <p>
+     * Uses the Windows CLS command on Windows systems
+     * and ANSI escape sequences on other platforms.
+     * </p>
      */
     private static void clearScreen() {
 
@@ -111,8 +110,7 @@ public final class Main {
         if (isWindows) {
             try {
                 Process process = new ProcessBuilder(
-                        "cmd.exe", "/c", "cls"
-                )
+                        "cmd.exe", "/c", "cls")
                         .inheritIO()
                         .start();
 
@@ -130,11 +128,10 @@ public final class Main {
         System.out.flush();
     }
 
-
     /**
      * Renders the current station dashboard.
      *
-     * @param engine the station engine
+     * @param engine   the station engine
      * @param renderer the dashboard renderer
      */
     private static void displayDashboard(
@@ -144,9 +141,7 @@ public final class Main {
         System.out.println(
                 renderer.display(
                         engine.getSnapshot(),
-                        engine.getLastStatusMessage()
-                )
-        );
+                        engine.getLastStatusMessage()));
     }
 
     /**
@@ -172,7 +167,7 @@ public final class Main {
      * Reads a strictly positive integer from standard input.
      *
      * @param scanner the input scanner
-     * @param prompt the prompt displayed to the user
+     * @param prompt  the prompt displayed to the user
      * @return the parsed integer, or null if input ends
      */
     private static Integer readPositiveInt(
@@ -202,8 +197,7 @@ public final class Main {
             }
 
             System.out.println(
-                    "Invalid input. Enter a positive integer."
-            );
+                    "Invalid input. Enter a positive integer.");
         }
     }
 
@@ -211,7 +205,7 @@ public final class Main {
      * Reads a strictly positive long integer from standard input.
      *
      * @param scanner the input scanner
-     * @param prompt the prompt displayed to the user
+     * @param prompt  the prompt displayed to the user
      * @return the parsed value, or null if input ends
      */
     private static Long readPositiveLong(
@@ -241,8 +235,7 @@ public final class Main {
             }
 
             System.out.println(
-                    "Invalid input. Enter a positive long integer."
-            );
+                    "Invalid input. Enter a positive long integer.");
         }
     }
 }

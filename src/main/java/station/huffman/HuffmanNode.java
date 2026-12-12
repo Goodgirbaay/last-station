@@ -12,23 +12,29 @@ public class HuffmanNode {
     /**
      * Creates an immutable Huffman tree node.
      *
-     * <p>A leaf node represents an event symbol from A to F and has
+     * <p>
+     * A leaf node represents an event symbol from A to F and has
      * no children. An internal node has two children and uses
-     * {@code '\0'} as its symbol.</p>
+     * {@code '\0'} as its symbol.
+     * </p>
      *
-     * <p>Every node must have a positive frequency and creation order.
-     * Internal nodes must be created after both of their children.</p>
+     * <p>
+     * Every node must have a positive frequency and creation order.
+     * Internal nodes must be created after both of their children.
+     * </p>
      *
-     * @param symbol the event symbol, or '\0' for an internal node
-     * @param frequency the frequency represented by this node
+     * @param symbol        the event symbol, or '\0' for an internal node
+     * @param frequency     the frequency represented by this node
      * @param creationOrder the node's creation sequence number
-     * @param left the left child, or null for a leaf
-     * @param right the right child, or null for a leaf
+     * @param left          the left child, or null for a leaf
+     * @param right         the right child, or null for a leaf
      *
      * @throws IllegalArgumentException if the frequency or creation
-     *         order is not positive, the node structure is invalid,
-     *         the symbol does not match the node type, or an internal
-     *         node is not created after its children
+     *                                  order is not positive, the node structure is
+     *                                  invalid,
+     *                                  the symbol does not match the node type, or
+     *                                  an internal
+     *                                  node is not created after its children
      */
     private HuffmanNode(
             char symbol,
@@ -64,8 +70,7 @@ public class HuffmanNode {
 
             if (creationOrder <= Math.max(left.creationOrder, right.creationOrder)) {
                 throw new IllegalArgumentException(
-                        "An internal node must be created after its children."
-                );
+                        "An internal node must be created after its children.");
             }
         }
 
@@ -79,8 +84,8 @@ public class HuffmanNode {
     /**
      * Creates a leaf node representing an event symbol.
      *
-     * @param symbol the event symbol (A-F)
-     * @param frequency the occurrence count of the symbol
+     * @param symbol        the event symbol (A-F)
+     * @param frequency     the occurrence count of the symbol
      * @param creationOrder the node's creation sequence number
      * @return the newly created leaf node
      * @throws IllegalArgumentException if any argument is invalid
@@ -92,16 +97,18 @@ public class HuffmanNode {
     /**
      * Creates an internal node by combining two existing Huffman trees.
      *
-     * <p>The first tree becomes the left child and the second tree
-     * becomes the right child.</p>
+     * <p>
+     * The first tree becomes the left child and the second tree
+     * becomes the right child.
+     * </p>
      *
-     * @param left the first selected minimum-frequency tree
-     * @param right the second selected minimum-frequency tree
+     * @param left          the first selected minimum-frequency tree
+     * @param right         the second selected minimum-frequency tree
      * @param creationOrder the new node's creation sequence number
      * @return the newly created internal node
-     * @throws NullPointerException if either child is null
+     * @throws NullPointerException     if either child is null
      * @throws IllegalArgumentException if the creation order is invalid
-     * @throws ArithmeticException if the combined frequency overflows
+     * @throws ArithmeticException      if the combined frequency overflows
      */
     public static HuffmanNode parent(HuffmanNode left, HuffmanNode right, long creationOrder) {
         Objects.requireNonNull(left, "Left child must not be null.");
@@ -115,8 +122,10 @@ public class HuffmanNode {
     /**
      * Checks whether this node is a leaf.
      *
-     * <p>A leaf node has no children. The constructor guarantees
-     * that a node cannot have exactly one child.</p>
+     * <p>
+     * A leaf node has no children. The constructor guarantees
+     * that a node cannot have exactly one child.
+     * </p>
      *
      * @return true if this node is a leaf; false otherwise
      *

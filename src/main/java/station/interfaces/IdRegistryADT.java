@@ -5,10 +5,12 @@ package station.interfaces;
  *
  * <p>
  * Once an ID is registered, it remains in the registry for the lifetime of the
- * registry, even if the corresponding wagon leaves the station.</p>
+ * registry, even if the corresponding wagon leaves the station.
+ * </p>
  *
  * <p>
- * The registry does not allow duplicate or non-positive IDs.</p>
+ * The registry does not allow duplicate or non-positive IDs.
+ * </p>
  */
 public interface IdRegistryADT {
 
@@ -17,7 +19,7 @@ public interface IdRegistryADT {
      *
      * @param id the wagon ID to register; must be positive
      * @return true if the ID was successfully registered; false if the ID
-     * already exists
+     *         already exists
      * @throws IllegalArgumentException if id is not positive
      */
     boolean register(long id);

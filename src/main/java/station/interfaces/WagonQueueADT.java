@@ -8,7 +8,8 @@ import java.util.NoSuchElementException;
  *
  * <p>
  * The queue follows the First-In, First-Out (FIFO) principle, ensuring that
- * wagons are removed in the order they were inserted.</p>
+ * wagons are removed in the order they were inserted.
+ * </p>
  */
 public interface WagonQueueADT {
 

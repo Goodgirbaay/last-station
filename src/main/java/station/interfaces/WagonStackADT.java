@@ -19,7 +19,7 @@ public interface WagonStackADT {
      *
      * @param wagon the detached wagon node to add
      * @return true if the wagon was successfully added; false if either
-     * capacity limit would be exceeded
+     *         capacity limit would be exceeded
      * @throws NullPointerException if wagon is null
      */
     boolean push(WagonNode wagon);

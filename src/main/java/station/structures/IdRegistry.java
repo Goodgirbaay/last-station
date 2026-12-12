@@ -7,10 +7,12 @@ import station.interfaces.IdRegistryADT;
  *
  * <p>
  * Registered IDs remain stored for the lifetime of the registry, preventing a
- * wagon ID from being registered more than once.</p>
+ * wagon ID from being registered more than once.
+ * </p>
  *
  * <p>
- * The internal array grows dynamically when its capacity is exhausted.</p>
+ * The internal array grows dynamically when its capacity is exhausted.
+ * </p>
  */
 public class IdRegistry implements IdRegistryADT {
 
@@ -30,7 +32,8 @@ public class IdRegistry implements IdRegistryADT {
      * Doubles the internal array capacity when no free positions remain.
      *
      * <p>
-     * All previously registered IDs are preserved during expansion.</p>
+     * All previously registered IDs are preserved during expansion.
+     * </p>
      */
     private void ensureCapacity() {
         if (size < ids.length) {
@@ -51,7 +54,7 @@ public class IdRegistry implements IdRegistryADT {
      *
      * @param id the wagon ID to register; must be positive
      * @return true if the ID was successfully registered; false if the ID
-     * already exists
+     *         already exists
      * @throws IllegalArgumentException if id is not positive
      */
     @Override

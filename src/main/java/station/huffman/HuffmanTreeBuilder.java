@@ -6,18 +6,20 @@ public class HuffmanTreeBuilder {
     /**
      * Creates an initial Huffman forest from symbol frequencies.
      *
-     * <p>Leaf nodes are created in alphabetical order.
+     * <p>
+     * Leaf nodes are created in alphabetical order.
      * Symbols with zero frequency are excluded from the forest.
-     * Creation order is assigned consecutively only to created nodes.</p>
+     * Creation order is assigned consecutively only to created nodes.
+     * </p>
      *
      * @param frequencies an array containing the frequencies of A through F
      * @return the initial forest containing all symbols with positive frequency
-     * @throws NullPointerException if the frequency array is null
+     * @throws NullPointerException     if the frequency array is null
      * @throws IllegalArgumentException if the array length is not six
-     *         or contains a negative frequency
+     *                                  or contains a negative frequency
      *
      * @implNote Runs in O(1) time because the number of supported
-     * symbols is fixed at six.
+     *           symbols is fixed at six.
      */
     private HuffmanForest createInitialForest(long[] frequencies) {
         Objects.requireNonNull(frequencies, "Frequency array must not be null.");
@@ -50,35 +52,53 @@ public class HuffmanTreeBuilder {
     }
 
     /**
-     * Builds a Huffman tree from an event log.
-     *
-     * <p>The method counts event frequencies, creates the initial
-     * forest of leaf nodes, and repeatedly merges the two trees
-     * with the smallest frequencies until one tree remains.</p>
-     *
-     * <p>The first selected tree becomes the left child and the
-     * second selected tree becomes the right child. Creation order
-     * is assigned consecutively to all newly created internal nodes.</p>
+     * Builds a Huffman tree from the given event log.
      *
      * @param eventLog the event sequence containing symbols A through F
-     * @return the root of the resulting Huffman tree, or null if
-     *         the event log is empty
-     * @throws NullPointerException if the event log is null
+     * @return the root of the constructed Huffman tree,
+     *         or null if the event log is empty
+     * @throws NullPointerException     if the event log is null
      * @throws IllegalArgumentException if the event log contains
-     *         an unsupported symbol
-     *
-     * @implNote Runs in O(L + k²) time, where L is the event log
-     * length and k is the number of distinct event symbols.
+     *                                  unsupported symbols
      */
     public HuffmanNode build(String eventLog) {
+        return buildWithTrace(eventLog).getRoot();
+    }
+
+    /**
+     * Builds a Huffman tree and records every merge operation.
+     *
+     * <p>
+     * The algorithm repeatedly selects the two trees with the
+     * smallest frequencies from the forest. The first selected tree
+     * becomes the left child, and the second becomes the right child.
+     * </p>
+     *
+     * <p>
+     * Each merge creates a new parent node whose frequency is the
+     * sum of its children's frequencies. The resulting tree is added
+     * back to the forest until only one tree remains.
+     * </p>
+     *
+     * @param eventLog the event sequence containing symbols A through F
+     * @return a complete result containing the root, merge steps,
+     *         and symbol frequencies
+     * @throws NullPointerException     if the event log is null
+     * @throws IllegalArgumentException if the event log contains
+     *                                  unsupported symbols
+     * @throws ArithmeticException      if a combined frequency overflows
+     */
+    public HuffmanBuildResult buildWithTrace(String eventLog) {
         long[] frequencies = countFrequencies(eventLog);
         HuffmanForest forest = createInitialForest(frequencies);
 
-        if (forest.isEmpty()) {
-            return null;
-        }
+        int initialTreeCount = forest.size();
 
-        long nextCreationOrder = forest.size() + 1L;
+        HuffmanMergeStep[] mergeSteps = new HuffmanMergeStep[Math.max(0, initialTreeCount - 1)];
+
+        long nextCreationOrder = initialTreeCount + 1L;
+
+        int stepIndex = 0;
 
         while (forest.size() > 1) {
             HuffmanNode left = forest.removeMin();
@@ -87,25 +107,31 @@ public class HuffmanTreeBuilder {
             HuffmanNode parent = HuffmanNode.parent(left, right, nextCreationOrder++);
 
             forest.add(parent);
+
+            mergeSteps[stepIndex++] = new HuffmanMergeStep(left, right, parent, forest.size());
         }
 
-        return forest.removeMin();
+        HuffmanNode root = forest.isEmpty() ? null : forest.removeMin();
+
+        return new HuffmanBuildResult(root, mergeSteps, frequencies);
     }
 
     /**
      * Counts the occurrences of Huffman event symbols in an event log.
      *
-     * <p>The supported symbols are A, B, C, D, E, and F.
+     * <p>
+     * The supported symbols are A, B, C, D, E, and F.
      * The returned array always contains six elements, where
-     * index 0 represents A, index 1 represents B, and so on.</p>
+     * index 0 represents A, index 1 represents B, and so on.
+     * </p>
      *
      * @param eventLog the event sequence to analyze
      * @return an array containing the frequency of each event symbol
-     * @throws NullPointerException if the event log is null
+     * @throws NullPointerException     if the event log is null
      * @throws IllegalArgumentException if an unsupported symbol is found
      *
      * @implNote Runs in O(L) time and uses O(1) auxiliary space,
-     * where L is the length of the event log.
+     *           where L is the length of the event log.
      */
     public long[] countFrequencies(String eventLog) {
         Objects.requireNonNull(eventLog, "Event log must not be null.");

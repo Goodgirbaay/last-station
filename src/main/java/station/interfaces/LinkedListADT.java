@@ -66,7 +66,7 @@ public interface LinkedListADT {
      *
      * @param id the ID of the wagon to search for
      * @return the zero-based index of the first matching node, or {@code -1} if
-     * no matching node exists
+     *         no matching node exists
      */
     int indexOf(long id);
 

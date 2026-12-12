@@ -11,9 +11,11 @@ public class HuffmanForest {
     /**
      * Creates an empty Huffman forest.
      *
-     * <p>The forest uses a fixed-size array capable of storing
+     * <p>
+     * The forest uses a fixed-size array capable of storing
      * at most six independent Huffman trees, corresponding
-     * to the event symbols A through F.</p>
+     * to the event symbols A through F.
+     * </p>
      *
      * @implNote Initialization takes O(1) time.
      */
@@ -26,7 +28,7 @@ public class HuffmanForest {
      * Adds a Huffman tree to the forest.
      *
      * @param node the root of the tree to add
-     * @throws NullPointerException if the node is null
+     * @throws NullPointerException  if the node is null
      * @throws IllegalStateException if the forest is full
      *
      * @implNote Runs in O(1) time.
@@ -67,17 +69,21 @@ public class HuffmanForest {
     /**
      * Removes and returns the tree with the minimum frequency.
      *
-     * <p>If multiple trees have the same frequency, the tree
-     * with the smaller creation order is selected.</p>
+     * <p>
+     * If multiple trees have the same frequency, the tree
+     * with the smaller creation order is selected.
+     * </p>
      *
-     * <p>After locating the minimum tree, the last active element
-     * replaces its position to avoid shifting the remaining elements.</p>
+     * <p>
+     * After locating the minimum tree, the last active element
+     * replaces its position to avoid shifting the remaining elements.
+     * </p>
      *
      * @return the root of the removed Huffman tree
      * @throws NoSuchElementException if the forest is empty
      *
      * @implNote Runs in O(k) time, where k is the number of
-     * trees currently stored in the forest.
+     *           trees currently stored in the forest.
      */
     public HuffmanNode removeMin() {
         if (isEmpty()) {
@@ -93,8 +99,7 @@ public class HuffmanForest {
             boolean lowerFrequency = candidate.getFrequency() < currentMin.getFrequency();
 
             boolean earlierCreation = candidate.getFrequency() == currentMin.getFrequency()
-                    && candidate.getCreationOrder()
-                    < currentMin.getCreationOrder();
+                    && candidate.getCreationOrder() < currentMin.getCreationOrder();
 
             if (lowerFrequency || earlierCreation) {
                 minIndex = i;
