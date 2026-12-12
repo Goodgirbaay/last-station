@@ -63,7 +63,7 @@ public class WagonNode {
      *
      * @return the next wagon node, or null if this node is the last one
      */
-    WagonNode getNext() {
+    public WagonNode getNext() {
         return next;
     }
 

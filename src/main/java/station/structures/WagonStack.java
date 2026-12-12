@@ -44,6 +44,24 @@ public class WagonStack implements WagonStackADT {
     }
 
     /**
+     * Returns the maximum number of wagons allowed in the stack.
+     *
+     * @return the maximum wagon count
+     */
+    public int getMaxWagons() {
+        return maxWagons;
+    }
+
+    /**
+     * Returns the maximum combined weight allowed in the stack.
+     *
+     * @return the maximum weight capacity
+     */
+    public long getMaxWeight() {
+        return maxWeight;
+    }
+
+    /**
      * Adds a wagon to the top of the stack if both capacity constraints are
      * satisfied.
      *
