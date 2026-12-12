@@ -31,6 +31,8 @@ public class StationEngineTest {
         testFindAcrossSections();
         testPopAndDequeueOrder();
         testSnapshotIsolation();
+        testRejectCommand();
+        testShutdown();
 
         System.out.println(
                 "All StationEngine tests passed (" + checks + " checks)."
@@ -489,5 +491,113 @@ public class StationEngineTest {
         }
 
         checks++;
+    }
+
+    private static void testRejectCommand() {
+        StationEngine engine = new StationEngine(3, 100);
+
+        engine.rejectCommand("Unknown command.");
+
+        check(
+                engine.getEventLog().equals("F"),
+                "Rejected command should append exactly one F."
+        );
+
+        check(
+                engine.getLastStatusMessage().equals("Unknown command."),
+                "Failure message was not updated."
+        );
+
+        engine.rejectCommand(null);
+
+        check(
+                engine.getEventLog().equals("FF"),
+                "Null rejection message should append exactly one F."
+        );
+
+        check(
+                engine.getLastStatusMessage().equals("Invalid command."),
+                "Null message should use the default message."
+        );
+
+        engine.rejectCommand("   ");
+
+        check(
+                engine.getEventLog().equals("FFF"),
+                "Blank rejection message should append exactly one F."
+        );
+
+        check(
+                engine.getLastStatusMessage().equals("Invalid command."),
+                "Blank message should use the default message."
+        );
+    }
+
+    private static void testShutdown() {
+        StationEngine engine = new StationEngine(3, 100);
+
+        engine.enqueue(801, 10);
+        engine.enqueue(802, 20);
+        engine.enqueue(803, 30);
+
+        engine.push();
+        engine.push();
+        engine.bypass();
+
+        String previousLog = engine.getEventLog();
+
+        StationSnapshot before = engine.getSnapshot();
+
+        check(before.getInputIds().length == 0,
+                "Input queue should be empty before shutdown.");
+
+        check(before.getSidingIds().length == 2,
+                "Siding should contain two wagons before shutdown.");
+
+        check(before.getOutputIds().length == 1,
+                "Output queue should contain one wagon before shutdown.");
+
+        engine.shutdown();
+
+        StationSnapshot after = engine.getSnapshot();
+
+        check(after.getInputIds().length == 0,
+                "Input queue should be empty after shutdown.");
+
+        check(after.getSidingIds().length == 0,
+                "Siding should be empty after shutdown.");
+
+        check(after.getOutputIds().length == 0,
+                "Output queue should be empty after shutdown.");
+
+        check(after.getSidingCurrentWeight() == 0,
+                "Siding weight should be zero after shutdown.");
+
+        check(after.getSidingMaxWagons() == 3,
+                "Shutdown must preserve maximum wagon capacity.");
+
+        check(after.getSidingMaxWeight() == 100,
+                "Shutdown must preserve maximum weight capacity.");
+
+        check(
+                engine.getEventLog().equals(previousLog),
+                "Shutdown must not modify the event log."
+        );
+
+        check(
+                engine.getLastStatusMessage().contains("shut down"),
+                "Shutdown status message was not updated."
+        );
+
+        // Shutdown should be safe to call more than once.
+        engine.shutdown();
+
+        check(engine.getSnapshot().getSidingCurrentWeight() == 0,
+                "Repeated shutdown should remain safe.");
+
+        check(
+                engine.getEventLog().equals(previousLog),
+                "Repeated shutdown must not modify the event log."
+        );
     }
 }
