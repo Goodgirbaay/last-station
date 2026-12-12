@@ -4,9 +4,11 @@ package station.model;
 /**
  * Represents the result of finding a wagon within a station section.
  *
- * <p>The result contains a snapshot of the wagon's ID, weight,
+ * <p>
+ * The result contains a snapshot of the wagon's ID, weight,
  * position, and the section in which it was found. All fields
- * are immutable after construction.</p>
+ * are immutable after construction.
+ * </p>
  */
 public class WagonSearchResult {
 
@@ -33,13 +35,13 @@ public class WagonSearchResult {
     /**
      * Creates a search result with the specified wagon information.
      *
-     * @param id the positive ID of the wagon
-     * @param weight the positive weight of the wagon
+     * @param id       the positive ID of the wagon
+     * @param weight   the positive weight of the wagon
      * @param position the one-based position of the wagon in its section
-     * @param section the station section containing the wagon
+     * @param section  the station section containing the wagon
      * @throws IllegalArgumentException if id, weight, or position
      *                                  is not positive
-     * @throws NullPointerException if section is null
+     * @throws NullPointerException     if section is null
      */
     public WagonSearchResult(
             long id,

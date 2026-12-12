@@ -10,12 +10,16 @@ import station.structures.WagonStack;
 /**
  * Coordinates all operations performed on the railway station.
  *
- * <p>The engine manages wagon transfers between the input queue,
+ * <p>
+ * The engine manages wagon transfers between the input queue,
  * siding stack, and output queue. It also maintains globally unique
- * wagon IDs and records successful and rejected operations.</p>
+ * wagon IDs and records successful and rejected operations.
+ * </p>
  *
- * <p>Wagons are transferred between structures by reference.
- * No wagon node is recreated during a transfer.</p>
+ * <p>
+ * Wagons are transferred between structures by reference.
+ * No wagon node is recreated during a transfer.
+ * </p>
  */
 public class StationEngine {
 
@@ -67,7 +71,7 @@ public class StationEngine {
     /**
      * Records a successful operation.
      *
-     * @param event the event symbol associated with the operation
+     * @param event   the event symbol associated with the operation
      * @param message the corresponding status message
      *
      * @implNote Appending to the event log takes amortized O(1) time.
@@ -92,12 +96,12 @@ public class StationEngine {
     /**
      * Adds a new wagon to the rear of the input queue.
      *
-     * @param id globally unique positive wagon ID
+     * @param id     globally unique positive wagon ID
      * @param weight positive wagon weight
      * @return true if the wagon was successfully added
      *
      * @implNote ID registration takes O(n) time because the registry
-     * uses a manually implemented dynamic array.
+     *           uses a manually implemented dynamic array.
      */
     public boolean enqueue(long id, long weight) {
 
@@ -128,8 +132,10 @@ public class StationEngine {
     /**
      * Transfers the first input wagon to the top of the siding stack.
      *
-     * <p>The transfer is rejected if the siding is empty of available
-     * capacity by either wagon count or total weight.</p>
+     * <p>
+     * The transfer is rejected if the siding is empty of available
+     * capacity by either wagon count or total weight.
+     * </p>
      *
      * @return true if the transfer succeeds
      *
@@ -144,11 +150,9 @@ public class StationEngine {
 
         WagonNode wagon = inputQueue.peek();
 
-        boolean countExceeded =
-                sidingStack.remainingSlots() <= 0;
+        boolean countExceeded = sidingStack.remainingSlots() <= 0;
 
-        boolean weightExceeded =
-                wagon.getWeight() > sidingStack.remainingWeight();
+        boolean weightExceeded = wagon.getWeight() > sidingStack.remainingWeight();
 
         if (countExceeded || weightExceeded) {
 
@@ -165,8 +169,7 @@ public class StationEngine {
             recordFailure(
                     "PUSH rejected: " + reason
                             + " Wagon " + wagon.getId()
-                            + " remains in the input queue."
-            );
+                            + " remains in the input queue.");
 
             return false;
         }
@@ -175,8 +178,7 @@ public class StationEngine {
 
         if (!sidingStack.push(transferred)) {
             throw new IllegalStateException(
-                    "Siding capacity changed unexpectedly during PUSH."
-            );
+                    "Siding capacity changed unexpectedly during PUSH.");
         }
 
         recordSuccess('B',
@@ -213,8 +215,10 @@ public class StationEngine {
     /**
      * Transfers the first input wagon directly to the output queue.
      *
-     * <p>This operation bypasses the siding stack and does not
-     * consume any siding capacity.</p>
+     * <p>
+     * This operation bypasses the siding stack and does not
+     * consume any siding capacity.
+     * </p>
      *
      * @return true if a wagon was transferred
      *
@@ -240,8 +244,10 @@ public class StationEngine {
     /**
      * Removes the first wagon from the output queue.
      *
-     * <p>The wagon ID remains registered after removal and cannot
-     * be reused during the lifetime of this station.</p>
+     * <p>
+     * The wagon ID remains registered after removal and cannot
+     * be reused during the lifetime of this station.
+     * </p>
      *
      * @return true if a wagon was removed
      *
@@ -270,7 +276,7 @@ public class StationEngine {
      * @return the search result, or null if the wagon does not exist
      *
      * @implNote The search takes O(N) time, where N is the total
-     * number of wagons currently in the station.
+     *           number of wagons currently in the station.
      */
     public WagonSearchResult find(long id) {
 
@@ -284,8 +290,7 @@ public class StationEngine {
         result = searchInSection(
                 inputQueue.peek(),
                 id,
-                WagonSearchResult.Section.INPUT_QUEUE
-        );
+                WagonSearchResult.Section.INPUT_QUEUE);
 
         if (result != null) {
             lastStatusMessage = formatSearchMessage(result);
@@ -295,8 +300,7 @@ public class StationEngine {
         result = searchInSection(
                 sidingStack.peek(),
                 id,
-                WagonSearchResult.Section.SIDING_STACK
-        );
+                WagonSearchResult.Section.SIDING_STACK);
 
         if (result != null) {
             lastStatusMessage = formatSearchMessage(result);
@@ -306,16 +310,14 @@ public class StationEngine {
         result = searchInSection(
                 outputQueue.peek(),
                 id,
-                WagonSearchResult.Section.OUTPUT_QUEUE
-        );
+                WagonSearchResult.Section.OUTPUT_QUEUE);
 
         if (result != null) {
             lastStatusMessage = formatSearchMessage(result);
             return result;
         }
 
-        lastStatusMessage =
-                "Wagon " + id + " was not found in the station.";
+        lastStatusMessage = "Wagon " + id + " was not found in the station.";
 
         return null;
     }
@@ -324,8 +326,8 @@ public class StationEngine {
      * Searches a single linked section for a wagon.
      *
      * @param firstNode the first node in the section
-     * @param id the target wagon ID
-     * @param section the section being searched
+     * @param id        the target wagon ID
+     * @param section   the section being searched
      * @return the search result, or null if not found
      *
      * @implNote Takes O(n) time for a section containing n wagons.
@@ -345,8 +347,7 @@ public class StationEngine {
                         current.getId(),
                         current.getWeight(),
                         position,
-                        section
-                );
+                        section);
             }
 
             current = current.getNext();
@@ -386,18 +387,15 @@ public class StationEngine {
 
         long[][] input = copySection(
                 inputQueue.peek(),
-                inputQueue.size()
-        );
+                inputQueue.size());
 
         long[][] siding = copySection(
                 sidingStack.peek(),
-                sidingStack.size()
-        );
+                sidingStack.size());
 
         long[][] output = copySection(
                 outputQueue.peek(),
-                outputQueue.size()
-        );
+                outputQueue.size());
 
         return new StationSnapshot(
                 input[0],
@@ -408,18 +406,17 @@ public class StationEngine {
                 output[1],
                 sidingStack.getMaxWagons(),
                 sidingStack.getMaxWeight(),
-                sidingStack.currentWeight()
-        );
+                sidingStack.currentWeight());
     }
 
     /**
      * Copies the IDs and weights of a linked section into arrays.
      *
-     * @param firstNode the first node in the section
+     * @param firstNode    the first node in the section
      * @param expectedSize the expected number of nodes
      * @return a two-dimensional array containing IDs and weights
      * @throws IllegalStateException if the actual node count differs
-     *         from the expected size
+     *                               from the expected size
      */
     private long[][] copySection(
             WagonNode firstNode,
@@ -435,8 +432,7 @@ public class StationEngine {
 
             if (index >= expectedSize) {
                 throw new IllegalStateException(
-                        "Section contains more nodes than its recorded size."
-                );
+                        "Section contains more nodes than its recorded size.");
             }
 
             ids[index] = current.getId();
@@ -448,8 +444,7 @@ public class StationEngine {
 
         if (index != expectedSize) {
             throw new IllegalStateException(
-                    "Section node count does not match its recorded size."
-            );
+                    "Section node count does not match its recorded size.");
         }
 
         return new long[][] { ids, weights };
@@ -472,8 +467,10 @@ public class StationEngine {
     /**
      * Shuts down the station and clears all remaining wagons.
      *
-     * <p>All three station sections are emptied. The ID registry
-     * and event log are preserved until the engine is discarded.</p>
+     * <p>
+     * All three station sections are emptied. The ID registry
+     * and event log are preserved until the engine is discarded.
+     * </p>
      *
      * @implNote Clearing the structures takes O(N) time.
      */
@@ -483,7 +480,6 @@ public class StationEngine {
         sidingStack.clear();
         outputQueue.clear();
 
-        lastStatusMessage =
-                "Station shut down. All remaining wagons were removed.";
+        lastStatusMessage = "Station shut down. All remaining wagons were removed.";
     }
 }

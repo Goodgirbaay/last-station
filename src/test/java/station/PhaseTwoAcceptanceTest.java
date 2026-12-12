@@ -12,8 +12,10 @@ import station.ui.StationRenderer;
 /**
  * Integration and acceptance tests for phase two of Last Station.
  *
- * <p>Tests command processing, station operations, capacity limits,
- * event logging, error handling, and safe shutdown.</p>
+ * <p>
+ * Tests command processing, station operations, capacity limits,
+ * event logging, error handling, and safe shutdown.
+ * </p>
  */
 public final class PhaseTwoAcceptanceTest {
 
@@ -62,16 +64,14 @@ public final class PhaseTwoAcceptanceTest {
         String findResult = processor.process("FIND 102");
 
         checkContains(
-            "FIND must report the correct position",
-            findResult,
-            "Position: 1"
-        );
+                "FIND must report the correct position",
+                findResult,
+                "Position: 1");
 
         checkContains(
-            "FIND must report the correct section",
-            findResult,
-            "SIDING STACK"
-        );
+                "FIND must report the correct section",
+                findResult,
+                "SIDING STACK");
 
         processor.process("POP");
         processor.process("BYPASS");
@@ -80,34 +80,29 @@ public final class PhaseTwoAcceptanceTest {
         StationSnapshot snapshot = engine.getSnapshot();
 
         checkArray(
-            "Input queue must be empty",
-            new long[] {},
-            snapshot.getInputIds()
-        );
+                "Input queue must be empty",
+                new long[] {},
+                snapshot.getInputIds());
 
         checkArray(
-            "Siding stack must contain wagon 101",
-            new long[] {101},
-            snapshot.getSidingIds()
-        );
+                "Siding stack must contain wagon 101",
+                new long[] { 101 },
+                snapshot.getSidingIds());
 
         checkArray(
-            "Output queue must contain wagon 103",
-            new long[] {103},
-            snapshot.getOutputIds()
-        );
+                "Output queue must contain wagon 103",
+                new long[] { 103 },
+                snapshot.getOutputIds());
 
         checkEquals(
-            "Remaining siding weight",
-            60L,
-            snapshot.getSidingRemainingWeight()
-        );
+                "Remaining siding weight",
+                60L,
+                snapshot.getSidingRemainingWeight());
 
         checkEquals(
-            "Event log for normal operation",
-            "AAABBCDE",
-            engine.getEventLog()
-        );
+                "Event log for normal operation",
+                "AAABBCDE",
+                engine.getEventLog());
 
         pass("Normal station operation");
     }
@@ -131,40 +126,34 @@ public final class PhaseTwoAcceptanceTest {
         StationSnapshot snapshot = engine.getSnapshot();
 
         checkArray(
-            "Both wagons must enter the siding",
-            new long[] {2, 1},
-            snapshot.getSidingIds()
-        );
+                "Both wagons must enter the siding",
+                new long[] { 2, 1 },
+                snapshot.getSidingIds());
 
         checkEquals(
-            "Siding wagon count",
-            2,
-            snapshot.getSidingIds().length
-        );
+                "Siding wagon count",
+                2,
+                snapshot.getSidingIds().length);
 
         checkEquals(
-            "Siding current weight",
-            100L,
-            snapshot.getSidingCurrentWeight()
-        );
+                "Siding current weight",
+                100L,
+                snapshot.getSidingCurrentWeight());
 
         checkEquals(
-            "Remaining siding slots",
-            0,
-            snapshot.getSidingRemainingSlots()
-        );
+                "Remaining siding slots",
+                0,
+                snapshot.getSidingRemainingSlots());
 
         checkEquals(
-            "Remaining siding weight",
-            0L,
-            snapshot.getSidingRemainingWeight()
-        );
+                "Remaining siding weight",
+                0L,
+                snapshot.getSidingRemainingWeight());
 
         checkEquals(
-            "Event log at exact capacity",
-            "AABB",
-            engine.getEventLog()
-        );
+                "Event log at exact capacity",
+                "AABB",
+                engine.getEventLog());
 
         pass("Exact count and weight capacity");
     }
@@ -189,34 +178,29 @@ public final class PhaseTwoAcceptanceTest {
         StationSnapshot snapshot = engine.getSnapshot();
 
         checkArray(
-            "Rejected wagon must remain in input queue",
-            new long[] {2},
-            snapshot.getInputIds()
-        );
+                "Rejected wagon must remain in input queue",
+                new long[] { 2 },
+                snapshot.getInputIds());
 
         checkArray(
-            "Siding must retain its original wagon",
-            new long[] {1},
-            snapshot.getSidingIds()
-        );
+                "Siding must retain its original wagon",
+                new long[] { 1 },
+                snapshot.getSidingIds());
 
         checkEquals(
-            "Failed PUSH must not change siding weight",
-            10L,
-            snapshot.getSidingCurrentWeight()
-        );
+                "Failed PUSH must not change siding weight",
+                10L,
+                snapshot.getSidingCurrentWeight());
 
         checkContains(
-            "Failure message must identify count capacity",
-            result.toLowerCase(Locale.ROOT),
-            "count"
-        );
+                "Failure message must identify count capacity",
+                result.toLowerCase(Locale.ROOT),
+                "count");
 
         checkEquals(
-            "Count violation event log",
-            "AABF",
-            engine.getEventLog()
-        );
+                "Count violation event log",
+                "AABF",
+                engine.getEventLog());
 
         pass("Separate wagon-count capacity violation");
     }
@@ -234,43 +218,37 @@ public final class PhaseTwoAcceptanceTest {
         boolean enqueued = engine.enqueue(1, 101);
 
         check(
-            "A wagon heavier than W must be accepted into input queue",
-            enqueued
-        );
+                "A wagon heavier than W must be accepted into input queue",
+                enqueued);
 
         String result = processor.process("PUSH");
 
         StationSnapshot snapshot = engine.getSnapshot();
 
         checkArray(
-            "Rejected heavy wagon must remain in input queue",
-            new long[] {1},
-            snapshot.getInputIds()
-        );
+                "Rejected heavy wagon must remain in input queue",
+                new long[] { 1 },
+                snapshot.getInputIds());
 
         checkArray(
-            "Siding must remain empty",
-            new long[] {},
-            snapshot.getSidingIds()
-        );
+                "Siding must remain empty",
+                new long[] {},
+                snapshot.getSidingIds());
 
         checkEquals(
-            "Failed PUSH must not change siding weight",
-            0L,
-            snapshot.getSidingCurrentWeight()
-        );
+                "Failed PUSH must not change siding weight",
+                0L,
+                snapshot.getSidingCurrentWeight());
 
         checkContains(
-            "Failure message must identify weight capacity",
-            result.toLowerCase(Locale.ROOT),
-            "weight"
-        );
+                "Failure message must identify weight capacity",
+                result.toLowerCase(Locale.ROOT),
+                "weight");
 
         checkEquals(
-            "Weight violation event log",
-            "AF",
-            engine.getEventLog()
-        );
+                "Weight violation event log",
+                "AF",
+                engine.getEventLog());
 
         pass("Separate weight capacity violation");
     }
@@ -297,22 +275,19 @@ public final class PhaseTwoAcceptanceTest {
         String result = processor.process("ENQ 7 30");
 
         checkContains(
-            "Duplicate ID must be rejected",
-            result,
-            "already been used"
-        );
+                "Duplicate ID must be rejected",
+                result,
+                "already been used");
 
         checkArray(
-            "No wagon should remain in the station",
-            new long[] {},
-            engine.getSnapshot().getInputIds()
-        );
+                "No wagon should remain in the station",
+                new long[] {},
+                engine.getSnapshot().getInputIds());
 
         checkEquals(
-            "Duplicate ID event log",
-            "AFDEF",
-            engine.getEventLog()
-        );
+                "Duplicate ID event log",
+                "AFDEF",
+                engine.getEventLog());
 
         pass("Duplicate ID rejection, including after DEQ");
     }
@@ -328,15 +303,15 @@ public final class PhaseTwoAcceptanceTest {
         CommandProcessor processor = createProcessor(engine);
 
         String[] invalidCommands = {
-            "ENQ",
-            "ENQ 1",
-            "ENQ 1 10 extra",
-            "ENQ abc 10",
-            "ENQ 1 0",
-            "PUSH 1",
-            "FIND",
-            "FIND 1 extra",
-            "UNKNOWN"
+                "ENQ",
+                "ENQ 1",
+                "ENQ 1 10 extra",
+                "ENQ abc 10",
+                "ENQ 1 0",
+                "PUSH 1",
+                "FIND",
+                "FIND 1 extra",
+                "UNKNOWN"
         };
 
         for (String command : invalidCommands) {
@@ -344,21 +319,18 @@ public final class PhaseTwoAcceptanceTest {
         }
 
         checkEquals(
-            "Every malformed command must record exactly one F",
-            "FFFFFFFFF",
-            engine.getEventLog()
-        );
+                "Every malformed command must record exactly one F",
+                "FFFFFFFFF",
+                engine.getEventLog());
 
         check(
-            "Blank input must not create an event",
-            processor.process("   ").isEmpty()
-        );
+                "Blank input must not create an event",
+                processor.process("   ").isEmpty());
 
         checkEquals(
-            "Blank input must leave the event log unchanged",
-            "FFFFFFFFF",
-            engine.getEventLog()
-        );
+                "Blank input must leave the event log unchanged",
+                "FFFFFFFFF",
+                engine.getEventLog());
 
         pass("Malformed commands and invalid arguments");
     }
@@ -379,30 +351,26 @@ public final class PhaseTwoAcceptanceTest {
         processor.process("DEQ");
 
         checkEquals(
-            "Each empty-structure operation must record one F",
-            "FFFF",
-            engine.getEventLog()
-        );
+                "Each empty-structure operation must record one F",
+                "FFFF",
+                engine.getEventLog());
 
         StationSnapshot snapshot = engine.getSnapshot();
 
         checkEquals(
-            "Input queue must remain empty",
-            0,
-            snapshot.getInputIds().length
-        );
+                "Input queue must remain empty",
+                0,
+                snapshot.getInputIds().length);
 
         checkEquals(
-            "Siding stack must remain empty",
-            0,
-            snapshot.getSidingIds().length
-        );
+                "Siding stack must remain empty",
+                0,
+                snapshot.getSidingIds().length);
 
         checkEquals(
-            "Output queue must remain empty",
-            0,
-            snapshot.getOutputIds().length
-        );
+                "Output queue must remain empty",
+                0,
+                snapshot.getOutputIds().length);
 
         pass("Operations on empty structures");
     }
@@ -419,8 +387,7 @@ public final class PhaseTwoAcceptanceTest {
 
         processor.process("ENQ 10 20");
 
-        String eventLogBeforeReadOnlyCommands =
-            engine.getEventLog();
+        String eventLogBeforeReadOnlyCommands = engine.getEventLog();
 
         processor.process("FIND 999");
         processor.process("SHOW");
@@ -428,16 +395,14 @@ public final class PhaseTwoAcceptanceTest {
         processor.process("COMPRESS");
 
         checkEquals(
-            "Read-only commands must not create events",
-            eventLogBeforeReadOnlyCommands,
-            engine.getEventLog()
-        );
+                "Read-only commands must not create events",
+                eventLogBeforeReadOnlyCommands,
+                engine.getEventLog());
 
         check(
-            "Missing wagon search must not be reported as a command error",
-            !engine.getLastStatusMessage().contains("rejected")
-                && engine.getEventLog().equals("A")
-        );
+                "Missing wagon search must not be reported as a command error",
+                !engine.getLastStatusMessage().contains("rejected")
+                        && engine.getEventLog().equals("A"));
 
         pass("Read-only command event logging");
     }
@@ -462,55 +427,47 @@ public final class PhaseTwoAcceptanceTest {
         String eventLogBeforeExit = engine.getEventLog();
 
         checkArray(
-            "Input queue before EXIT",
-            new long[] {3},
-            engine.getSnapshot().getInputIds()
-        );
+                "Input queue before EXIT",
+                new long[] { 3 },
+                engine.getSnapshot().getInputIds());
 
         checkArray(
-            "Siding before EXIT",
-            new long[] {1},
-            engine.getSnapshot().getSidingIds()
-        );
+                "Siding before EXIT",
+                new long[] { 1 },
+                engine.getSnapshot().getSidingIds());
 
         checkArray(
-            "Output queue before EXIT",
-            new long[] {2},
-            engine.getSnapshot().getOutputIds()
-        );
+                "Output queue before EXIT",
+                new long[] { 2 },
+                engine.getSnapshot().getOutputIds());
 
         processor.process("EXIT");
 
         StationSnapshot snapshot = engine.getSnapshot();
 
         checkArray(
-            "Input queue after EXIT",
-            new long[] {},
-            snapshot.getInputIds()
-        );
+                "Input queue after EXIT",
+                new long[] {},
+                snapshot.getInputIds());
 
         checkArray(
-            "Siding after EXIT",
-            new long[] {},
-            snapshot.getSidingIds()
-        );
+                "Siding after EXIT",
+                new long[] {},
+                snapshot.getSidingIds());
 
         checkArray(
-            "Output queue after EXIT",
-            new long[] {},
-            snapshot.getOutputIds()
-        );
+                "Output queue after EXIT",
+                new long[] {},
+                snapshot.getOutputIds());
 
         check(
-            "Processor must recognize EXIT",
-            processor.isExitRequested()
-        );
+                "Processor must recognize EXIT",
+                processor.isExitRequested());
 
         checkEquals(
-            "EXIT must not add an event",
-            eventLogBeforeExit,
-            engine.getEventLog()
-        );
+                "EXIT must not add an event",
+                eventLogBeforeExit,
+                engine.getEventLog());
 
         pass("Safe shutdown and complete cleanup");
     }
@@ -519,9 +476,8 @@ public final class PhaseTwoAcceptanceTest {
             StationEngine engine) {
 
         return new CommandProcessor(
-            engine,
-            new StationRenderer()
-        );
+                engine,
+                new StationRenderer());
     }
 
     private static void check(
@@ -530,8 +486,7 @@ public final class PhaseTwoAcceptanceTest {
 
         if (!condition) {
             throw new AssertionError(
-                "FAILED: " + description
-            );
+                    "FAILED: " + description);
         }
     }
 
@@ -545,10 +500,9 @@ public final class PhaseTwoAcceptanceTest {
                 : !expected.equals(actual)) {
 
             throw new AssertionError(
-                "FAILED: " + description
-                + "\nExpected: " + expected
-                + "\nActual:   " + actual
-            );
+                    "FAILED: " + description
+                            + "\nExpected: " + expected
+                            + "\nActual:   " + actual);
         }
     }
 
@@ -560,10 +514,9 @@ public final class PhaseTwoAcceptanceTest {
         if (!Arrays.equals(expected, actual)) {
 
             throw new AssertionError(
-                "FAILED: " + description
-                + "\nExpected: " + Arrays.toString(expected)
-                + "\nActual:   " + Arrays.toString(actual)
-            );
+                    "FAILED: " + description
+                            + "\nExpected: " + Arrays.toString(expected)
+                            + "\nActual:   " + Arrays.toString(actual));
         }
     }
 
@@ -573,9 +526,8 @@ public final class PhaseTwoAcceptanceTest {
             String expectedPart) {
 
         check(
-            description,
-            actual != null && actual.contains(expectedPart)
-        );
+                description,
+                actual != null && actual.contains(expectedPart));
     }
 
     private static void pass(String testName) {
@@ -583,7 +535,6 @@ public final class PhaseTwoAcceptanceTest {
         passedTests++;
 
         System.out.println(
-            "[PASS] " + testName
-        );
+                "[PASS] " + testName);
     }
 }
