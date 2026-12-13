@@ -34,6 +34,10 @@ public final class HuffmanCodeTable {
      *                                  a code contains characters other than 0 and
      *                                  1,
      *                                  or the codes are not prefix-free
+     *
+     * @implNote Runs in O(C) time, where C is the total number
+     * of bits across all assigned codes. The fixed six-symbol
+     * alphabet bounds the number of prefix comparisons.
      */
     public HuffmanCodeTable(String[] codes) {
         Objects.requireNonNull(codes, "Code array must not be null.");
@@ -81,6 +85,8 @@ public final class HuffmanCodeTable {
      * @return the corresponding Huffman code
      * @throws IllegalArgumentException if the symbol is unsupported
      *                                  or has no assigned code
+     *
+     * @implNote Runs in O(1) time.
      */
     public String getCode(char symbol) {
         validateSymbol(symbol);
@@ -101,6 +107,8 @@ public final class HuffmanCodeTable {
      * @param symbol the event symbol to check
      * @return true if the symbol has a code; false otherwise
      * @throws IllegalArgumentException if the symbol is outside A-F
+     *
+     * @implNote Runs in O(1) time.
      */
     public boolean hasCode(char symbol) {
         validateSymbol(symbol);
@@ -112,6 +120,8 @@ public final class HuffmanCodeTable {
      * Returns a defensive copy of all Huffman codes.
      *
      * @return a six-element array containing the codes for A through F
+     *
+     * @implNote Runs in O(1) time.
      */
     public String[] getCodes() {
         return codes.clone();
@@ -121,6 +131,8 @@ public final class HuffmanCodeTable {
      * Returns the number of symbols with assigned codes.
      *
      * @return the number of assigned Huffman codes
+     *
+     * @implNote Runs in O(1) time.
      */
     public int size() {
         return size;
@@ -135,6 +147,9 @@ public final class HuffmanCodeTable {
      * </p>
      *
      * @throws IllegalArgumentException if the table is not prefix-free
+     *
+     * @implNote Runs in O(C) time, where C is the total length
+     * of the assigned code strings.
      */
     private void validatePrefixFree() {
         for (int i = 0; i < codes.length; i++) {
@@ -161,6 +176,8 @@ public final class HuffmanCodeTable {
      *
      * @param symbol the symbol to validate
      * @throws IllegalArgumentException if the symbol is outside A-F
+     *
+     * @implNote Runs in O(1) time.
      */
     private void validateSymbol(char symbol) {
         if (symbol < 'A' || symbol > 'F') {

@@ -15,7 +15,6 @@ import station.interfaces.IdRegistryADT;
  * </p>
  */
 public class IdRegistry implements IdRegistryADT {
-
     private static final int DEFAULT_CAPACITY = 10;
     private long[] ids;
     private int size;
@@ -34,6 +33,10 @@ public class IdRegistry implements IdRegistryADT {
      * <p>
      * All previously registered IDs are preserved during expansion.
      * </p>
+     *
+     * @implNote Runs in O(n) time when resizing is required, where n is
+     * the number of registered IDs. Otherwise, it runs in O(1) time.
+     * Geometric growth provides amortized O(1) resizing overhead per insertion.
      */
     private void ensureCapacity() {
         if (size < ids.length) {
@@ -56,6 +59,9 @@ public class IdRegistry implements IdRegistryADT {
      * @return true if the ID was successfully registered; false if the ID
      *         already exists
      * @throws IllegalArgumentException if id is not positive
+     *
+     * @implNote Runs in O(n) worst-case time because duplicate detection
+     * uses a linear search. Array resizing also takes O(n) time when needed.
      */
     @Override
     public boolean register(long id) {
@@ -80,6 +86,10 @@ public class IdRegistry implements IdRegistryADT {
      *
      * @param id the wagon ID to search for
      * @return true if the ID exists in the registry; false otherwise
+     *
+     * @implNote Runs in O(n) time in the worst case, where n is the
+     * number of registered IDs, because the internal array is searched
+     * sequentially.
      */
     @Override
     public boolean contains(long id) {

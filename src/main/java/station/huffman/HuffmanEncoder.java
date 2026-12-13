@@ -17,7 +17,6 @@ import java.util.Objects;
  * </p>
  */
 public final class HuffmanEncoder {
-
     /**
      * Encodes an event sequence into a binary string.
      *
@@ -29,6 +28,10 @@ public final class HuffmanEncoder {
      * @throws IllegalArgumentException if the event sequence contains
      *                                  an unsupported symbol or a symbol without an
      *                                  assigned code
+     *
+     * @implNote Runs in O(L + B) time, where L is the number of
+     * event symbols and B is the resulting encoded bit count.
+     * Uses O(B) additional space for the encoded output.
      */
     public String encode(
             String eventLog,
@@ -45,7 +48,6 @@ public final class HuffmanEncoder {
         StringBuilder encoded = new StringBuilder();
 
         for (int i = 0; i < eventLog.length(); i++) {
-
             char symbol = eventLog.charAt(i);
 
             if (symbol < 'A' || symbol > 'F') {

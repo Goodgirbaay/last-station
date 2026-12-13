@@ -45,6 +45,10 @@ public final class HuffmanBuildResult {
      *                                  merge steps
      *                                  are inconsistent with the frequencies
      * @throws ArithmeticException      if the sum of frequencies overflows
+     *
+     * @implNote Runs in O(k) time and requires O(k) additional
+     * space for validating and defensively copying the merge steps,
+     * where k is the number of distinct symbols.
      */
     public HuffmanBuildResult(HuffmanNode root, HuffmanMergeStep[] mergeSteps, long[] frequencies) {
         Objects.requireNonNull(mergeSteps, "Merge steps must not be null.");
@@ -137,6 +141,8 @@ public final class HuffmanBuildResult {
      * Returns the root of the constructed Huffman tree.
      *
      * @return the root node, or null if the event log was empty
+     *
+     * @implNote Runs in O(1) time.
      */
     public HuffmanNode getRoot() {
         return root;
@@ -146,6 +152,9 @@ public final class HuffmanBuildResult {
      * Returns a copy of the merge steps in their execution order.
      *
      * @return a defensive copy of the merge steps
+     *
+     * @implNote Runs in O(k) time because the internal merge-step
+     * array is defensively copied.
      */
     public HuffmanMergeStep[] getMergeSteps() {
         return mergeSteps.clone();
@@ -155,6 +164,8 @@ public final class HuffmanBuildResult {
      * Returns the number of merge operations performed.
      *
      * @return the number of merge steps
+     *
+     * @implNote Runs in O(1) time.
      */
     public int getMergeStepCount() {
         return mergeSteps.length;
@@ -176,6 +187,8 @@ public final class HuffmanBuildResult {
      * </ul>
      *
      * @return a defensive copy of the frequency array
+     *
+     * @implNote Runs in O(1) time.
      */
     public long[] getFrequencies() {
         return frequencies.clone();
@@ -187,6 +200,8 @@ public final class HuffmanBuildResult {
      * @param symbol the event symbol, from A to F
      * @return the frequency of the requested symbol
      * @throws IllegalArgumentException if the symbol is outside A-F
+     *
+     * @implNote Runs in O(1) time.
      */
     public long getFrequency(char symbol) {
         if (symbol < 'A' || symbol > 'F') {

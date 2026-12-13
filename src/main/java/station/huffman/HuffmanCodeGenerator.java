@@ -34,6 +34,11 @@ public final class HuffmanCodeGenerator {
      * @throws IllegalArgumentException if the tree contains
      *                                  an unsupported symbol, a duplicate symbol,
      *                                  or an invalid internal node
+     *
+     * @implNote Runs in O(k^2) worst-case time, including the
+     * generation and storage of all variable-length Huffman codes.
+     * Uses O(k) recursion-stack space and O(k^2) space for the
+     * generated code strings in the worst case.
      */
     public HuffmanCodeTable generate(HuffmanNode root) {
         String[] codes = new String[SYMBOL_COUNT];
@@ -59,6 +64,11 @@ public final class HuffmanCodeGenerator {
      *                                  a leaf contains an unsupported symbol, or a
      *                                  symbol
      *                                  appears more than once
+     *
+     * @implNote Visits each tree node once. Creating the code
+     * string at each leaf requires time proportional to its depth.
+     * The total worst-case time is O(k^2), where k is the number
+     * of distinct symbols. The recursion stack requires O(k) space.
      */
     private void generateCodes(
             HuffmanNode node,

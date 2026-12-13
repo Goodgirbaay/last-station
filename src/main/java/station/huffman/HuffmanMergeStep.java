@@ -50,6 +50,8 @@ public class HuffmanMergeStep {
      *                                  does not match the sum of its children's
      *                                  frequencies
      * @throws ArithmeticException      if the combined frequency overflows
+     *
+     * @implNote Runs in O(1) time.
      */
     public HuffmanMergeStep(HuffmanNode leftTree, HuffmanNode rightTree, HuffmanNode mergedTree,
             int remainingTreeCount) {
@@ -84,6 +86,8 @@ public class HuffmanMergeStep {
      * Returns the first selected tree.
      *
      * @return the left child of the merged node
+     *
+     * @implNote Runs in O(1) time.
      */
     public HuffmanNode getLeftTree() {
         return leftTree;
@@ -93,6 +97,8 @@ public class HuffmanMergeStep {
      * Returns the second selected tree.
      *
      * @return the right child of the merged node
+     *
+     * @implNote Runs in O(1) time.
      */
     public HuffmanNode getRightTree() {
         return rightTree;
@@ -102,6 +108,8 @@ public class HuffmanMergeStep {
      * Returns the parent node created by this merge operation.
      *
      * @return the resulting merged tree
+     *
+     * @implNote Runs in O(1) time.
      */
     public HuffmanNode getMergedTree() {
         return mergedTree;
@@ -111,6 +119,8 @@ public class HuffmanMergeStep {
      * Returns the number of trees remaining after this merge.
      *
      * @return the remaining number of trees in the forest
+     *
+     * @implNote Runs in O(1) time.
      */
     public int getRemainingTreeCount() {
         return remainingTreeCount;

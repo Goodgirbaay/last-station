@@ -2,6 +2,8 @@ package station.structures;
 
 import station.interfaces.WagonStackADT;
 
+import java.util.NoSuchElementException;
+
 /**
  * Implements a bounded stack for storing wagon nodes.
  *
@@ -11,7 +13,6 @@ import station.interfaces.WagonStackADT;
  * the stack.</p>
  */
 public class WagonStack implements WagonStackADT {
-
     private final WagonLinkedList wagons;
     private final int maxWagons;
     private final long maxWeight;
@@ -47,6 +48,8 @@ public class WagonStack implements WagonStackADT {
      * Returns the maximum number of wagons allowed in the stack.
      *
      * @return the maximum wagon count
+     *
+     * @implNote Runs in O(1) time.
      */
     public int getMaxWagons() {
         return maxWagons;
@@ -56,6 +59,8 @@ public class WagonStack implements WagonStackADT {
      * Returns the maximum combined weight allowed in the stack.
      *
      * @return the maximum weight capacity
+     *
+     * @implNote Runs in O(1) time.
      */
     public long getMaxWeight() {
         return maxWeight;
@@ -69,6 +74,8 @@ public class WagonStack implements WagonStackADT {
      * @return true if the wagon was successfully added; false if either
      * capacity limit would be exceeded
      * @throws NullPointerException if wagon is null
+     *
+     * @implNote Runs in O(1) time.
      */
     @Override
     public boolean push(WagonNode wagon) {
@@ -87,6 +94,8 @@ public class WagonStack implements WagonStackADT {
      *
      * @return the removed wagon node
      * @throws NoSuchElementException if the stack is empty
+     *
+     * @implNote Runs in O(1) time.
      */
     @Override
     public WagonNode pop() {
@@ -101,6 +110,8 @@ public class WagonStack implements WagonStackADT {
      * Returns the wagon at the top without removing it.
      *
      * @return the top wagon node, or null if the stack is empty
+     *
+     * @implNote Runs in O(1) time.
      */
     @Override
     public WagonNode peek() {
@@ -114,6 +125,8 @@ public class WagonStack implements WagonStackADT {
      * @param wagon the detached wagon node to check
      * @return true if the wagon fits within the remaining capacity
      * @throws NullPointerException if wagon is null
+     *
+     * @implNote Runs in O(1) time.
      */
     @Override
     public boolean canPush(WagonNode wagon) {
@@ -128,6 +141,8 @@ public class WagonStack implements WagonStackADT {
      * Checks whether the stack contains no wagons.
      *
      * @return true if the stack is empty; false otherwise
+     *
+     * @implNote Runs in O(1) time.
      */
     @Override
     public boolean isEmpty() {
@@ -138,6 +153,8 @@ public class WagonStack implements WagonStackADT {
      * Returns the number of wagons currently in the stack.
      *
      * @return the current number of wagons
+     *
+     * @implNote Runs in O(1) time.
      */
     @Override
     public int size() {
@@ -148,6 +165,8 @@ public class WagonStack implements WagonStackADT {
      * Returns the combined weight of all wagons currently in the stack.
      *
      * @return the current total weight
+     *
+     * @implNote Runs in O(1) time.
      */
     @Override
     public long currentWeight() {
@@ -158,6 +177,8 @@ public class WagonStack implements WagonStackADT {
      * Returns the remaining weight capacity of the stack.
      *
      * @return the available weight capacity
+     *
+     * @implNote Runs in O(1) time.
      */
     @Override
     public long remainingWeight() {
@@ -168,6 +189,8 @@ public class WagonStack implements WagonStackADT {
      * Returns the number of additional wagons that can fit in the stack.
      *
      * @return the number of remaining slots
+     *
+     * @implNote Runs in O(1) time.
      */
     @Override
     public int remainingSlots() {
@@ -176,6 +199,9 @@ public class WagonStack implements WagonStackADT {
 
     /**
      * Removes all wagons from the stack and resets its current weight.
+     *
+     * @implNote Runs in O(n) time, where n is the number of wagons
+     * currently stored in the stack.
      */
     @Override
     public void clear() {

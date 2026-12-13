@@ -6,6 +6,9 @@ import java.util.Objects;
 import station.engine.StationEngine;
 import station.model.WagonSearchResult;
 import station.ui.StationRenderer;
+import station.huffman.HuffmanCompressionResult;
+import station.huffman.HuffmanCompressor;
+import station.ui.HuffmanCompressionRenderer;
 
 /**
  * Parses, validates, and dispatches railway station commands.
@@ -21,11 +24,13 @@ import station.ui.StationRenderer;
  * </p>
  */
 public class CommandProcessor {
-
     private final StationEngine engine;
     private final StationRenderer renderer;
+    private final HuffmanCompressor huffmanCompressor;
+    private final HuffmanCompressionRenderer compressionRenderer;
 
     private boolean exitRequested;
+
 
     /**
      * Creates a command processor for the specified station.
@@ -40,6 +45,8 @@ public class CommandProcessor {
 
         this.engine = Objects.requireNonNull(engine);
         this.renderer = Objects.requireNonNull(renderer);
+        this.huffmanCompressor = new HuffmanCompressor();
+        this.compressionRenderer = new HuffmanCompressionRenderer();
 
         exitRequested = false;
     }
@@ -63,7 +70,6 @@ public class CommandProcessor {
      *           The overall complexity depends on the dispatched operation.
      */
     public String process(String commandLine) {
-
         if (exitRequested) {
             return "Station has already been shut down.";
         }
@@ -152,8 +158,7 @@ public class CommandProcessor {
                     return reject("COMPRESS does not accept any arguments.");
                 }
 
-                return "COMPRESS is recognized, but Huffman compression "
-                        + "has not been implemented yet.";
+                return processCompression();
 
             case "EXIT":
                 if (!hasExpectedArgumentCount(tokens, 0)) {
@@ -257,6 +262,29 @@ public class CommandProcessor {
                 + "\nWeight: " + result.getWeight()
                 + "\nSection: " + sectionName
                 + "\nPosition: " + result.getPosition();
+    }
+
+    /**
+     * Compresses the event log accumulated by the station engine and
+     * returns the complete Huffman report.
+     *
+     * <p>The event log is read without modifying it. Compression is a
+     * read-only command and must not append an event or change the
+     * station status message.</p>
+     *
+     * @return the rendered Huffman compression report
+     *
+     * @implNote Runs in O(L) time for the fixed six-symbol event alphabet,
+     * where L is the event-log length, including report generation.
+     */
+    private String processCompression() {
+
+        String eventLog = engine.getEventLog();
+
+        HuffmanCompressionResult result =
+                huffmanCompressor.compress(eventLog);
+
+        return compressionRenderer.render(result);
     }
 
     /**

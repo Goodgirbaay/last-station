@@ -23,7 +23,6 @@ import station.interfaces.LinkedListADT;
  * every operation.
  */
 public class WagonLinkedList implements LinkedListADT {
-
     private WagonNode head;
     private WagonNode tail;
     private int size;
@@ -33,6 +32,8 @@ public class WagonLinkedList implements LinkedListADT {
      *
      * @param wagon the non-null wagon node to insert
      * @throws NullPointerException if the specified node is null
+     *
+     * @implNote Runs in O(1) time.
      */
     @Override
     public void addFirst(WagonNode wagon) {
@@ -56,6 +57,8 @@ public class WagonLinkedList implements LinkedListADT {
      *
      * @param wagon the non-null wagon node to insert
      * @throws NullPointerException if the specified node is null
+     *
+     * @implNote Runs in O(1) time.
      */
     @Override
     public void addLast(WagonNode wagon) {
@@ -83,6 +86,8 @@ public class WagonLinkedList implements LinkedListADT {
      *
      * @return the removed wagon node
      * @throws NoSuchElementException if the list is empty
+     *
+     * @implNote Runs in O(1) time.
      */
     @Override
     public WagonNode removeFirst() {
@@ -108,6 +113,8 @@ public class WagonLinkedList implements LinkedListADT {
      * Returns the first node without modifying the list.
      *
      * @return the first wagon node, or null if the list is empty
+     *
+     * @implNote Runs in O(1) time.
      */
     @Override
     public WagonNode peekFirst() {
@@ -120,6 +127,8 @@ public class WagonLinkedList implements LinkedListADT {
      * @param id the ID of the wagon to search for
      * @return the zero-based index of the matching node, or -1 if no matching
      * node exists
+     *
+     * @implNote Runs in O(n) time.
      */
     @Override
     public int indexOf(long id) {
@@ -142,6 +151,8 @@ public class WagonLinkedList implements LinkedListADT {
      * Checks whether the list contains no nodes.
      *
      * @return true if the list is empty; false otherwise
+     *
+     * @implNote Runs in O(1) time.
      */
     @Override
     public boolean isEmpty() {
@@ -152,6 +163,8 @@ public class WagonLinkedList implements LinkedListADT {
      * Returns the current number of nodes in the list.
      *
      * @return the number of nodes
+     *
+     * @implNote Runs in O(1) time.
      */
     @Override
     public int size() {
@@ -165,6 +178,8 @@ public class WagonLinkedList implements LinkedListADT {
      * After this operation, the list contains no nodes, and its head, tail, and
      * size fields are reset.
      * </p>
+     *
+     * @implNote Runs in O(n) time.
      */
     @Override
     public void clear() {

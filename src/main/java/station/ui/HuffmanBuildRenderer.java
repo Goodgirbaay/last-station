@@ -19,7 +19,6 @@ import station.huffman.HuffmanNode;
  * </p>
  */
 public final class HuffmanBuildRenderer {
-
     /** Width of the horizontal separators in the report. */
     private static final int SEPARATOR_WIDTH = 64;
 
@@ -40,6 +39,7 @@ public final class HuffmanBuildRenderer {
 
         appendHeader(output);
         appendFrequencies(output, result);
+        appendAlgorithmAnalysis(output);
 
         HuffmanMergeStep[] steps = result.getMergeSteps();
 
@@ -96,6 +96,44 @@ public final class HuffmanBuildRenderer {
                     .append(result.getFrequency(symbol))
                     .append('\n');
         }
+    }
+
+    /**
+     * Appends the minimum-selection strategy and complexity analysis.
+     *
+     * <p>The Huffman forest uses a fixed-size array. Each minimum
+     * selection scans the active roots and applies creation-order
+     * tie-breaking. The last active element replaces the removed
+     * element, avoiding array shifting.</p>
+     *
+     * @param output the output builder
+     */
+    private void appendAlgorithmAnalysis(StringBuilder output) {
+        output.append("\nMinimum-selection strategy:\n");
+
+        output.append("  Active tree roots are stored in a fixed-size array.\n");
+        output.append("  removeMin() scans all k active roots and selects\n");
+        output.append("  the tree with the smallest frequency. Ties are\n");
+        output.append("  resolved using the smaller creation order.\n");
+        output.append("  The last active entry replaces the removed entry,\n");
+        output.append("  avoiding shifts. Adding a parent takes O(1).\n");
+
+        output.append("\nTime and space complexity:\n");
+
+        output.append("  Frequency counting: O(L)\n");
+        output.append("  One minimum selection: O(k)\n");
+        output.append("  One merge (two selections): O(k)\n");
+        output.append("  All k - 1 merges: O(k^2)\n");
+        output.append("  Complete construction: O(L + k^2)\n");
+        output.append("  Auxiliary storage: O(k)\n");
+
+        output.append(
+                "  L = event-log length; k = distinct symbol count.\n"
+        );
+
+        output.append(
+                "  Since k <= 6, construction is O(L) for this alphabet.\n"
+        );
     }
 
     /**

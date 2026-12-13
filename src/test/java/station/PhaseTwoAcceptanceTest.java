@@ -18,7 +18,6 @@ import station.ui.StationRenderer;
  * </p>
  */
 public final class PhaseTwoAcceptanceTest {
-
     private static int passedTests;
 
     private PhaseTwoAcceptanceTest() {
@@ -26,7 +25,6 @@ public final class PhaseTwoAcceptanceTest {
     }
 
     public static void main(String[] args) {
-
         testNormalOperation();
         testExactCapacity();
         testCountCapacityViolation();

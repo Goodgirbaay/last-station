@@ -23,7 +23,6 @@ import java.util.Objects;
  * </p>
  */
 public final class HuffmanDecoder {
-
     /**
      * Decodes a binary string using the supplied Huffman tree.
      *
@@ -36,6 +35,11 @@ public final class HuffmanDecoder {
      *                                  the tree cannot decode the input, or the bit
      *                                  sequence
      *                                  ends before reaching a leaf
+     *
+     * @implNote Runs in O(B) time, where B is the number of encoded
+     * bits. Each bit is processed exactly once, with constant-time
+     * tree navigation. Uses O(L) additional space for the decoded
+     * output, where L is the number of decoded symbols.
      */
     public String decode(String encodedBits, HuffmanNode root) {
 

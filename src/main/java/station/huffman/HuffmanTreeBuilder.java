@@ -60,6 +60,10 @@ public class HuffmanTreeBuilder {
      * @throws NullPointerException     if the event log is null
      * @throws IllegalArgumentException if the event log contains
      *                                  unsupported symbols
+     *
+     * @implNote Runs in O(L + k^2) time, where L is the event-log
+     * length and k is the number of distinct symbols. Uses O(k)
+     * auxiliary space for the Huffman forest and merge operations.
      */
     public HuffmanNode build(String eventLog) {
         return buildWithTrace(eventLog).getRoot();
@@ -87,6 +91,10 @@ public class HuffmanTreeBuilder {
      * @throws IllegalArgumentException if the event log contains
      *                                  unsupported symbols
      * @throws ArithmeticException      if a combined frequency overflows
+     *
+     * @implNote Runs in O(L + k^2) time. Frequency counting takes
+     * O(L), and the k - 1 merge operations take O(k^2) in total.
+     * Uses O(k) auxiliary space for the forest and merge history.
      */
     public HuffmanBuildResult buildWithTrace(String eventLog) {
         long[] frequencies = countFrequencies(eventLog);

@@ -51,6 +51,11 @@ public final class HuffmanCompressionResult {
      * @throws IllegalArgumentException if the decoded sequence differs
      *         from the original sequence or the supplied components
      *         are inconsistent
+     *
+     * @implNote Validation runs in O(L) time, where L is the
+     * original event-log length. The supported alphabet contains
+     * exactly six symbols, so frequency validation requires
+     * six linear scans of the original sequence.
      */
     HuffmanCompressionResult(
             String originalEventLog,
@@ -79,6 +84,9 @@ public final class HuffmanCompressionResult {
      * Validates the consistency of all components in the result.
      *
      * @throws IllegalArgumentException if the components are inconsistent
+     *
+     * @implNote Runs in O(L) time. The original sequence is
+     * scanned once for each of the six supported symbols.
      */
     private void validateResult() {
         if (!originalEventLog.equals(decodedEventLog)) {
@@ -116,6 +124,8 @@ public final class HuffmanCompressionResult {
      * Returns the original event sequence.
      *
      * @return the uncompressed event sequence
+     *
+     * @implNote Runs in O(1) time.
      */
     public String getOriginalEventLog() {
         return originalEventLog;
@@ -125,6 +135,8 @@ public final class HuffmanCompressionResult {
      * Returns the complete Huffman tree construction result.
      *
      * @return the build result containing the root and merge steps
+     *
+     * @implNote Runs in O(1) time.
      */
     public HuffmanBuildResult getBuildResult() {
         return buildResult;
@@ -134,6 +146,8 @@ public final class HuffmanCompressionResult {
      * Returns the generated Huffman code table.
      *
      * @return the code table
+     *
+     * @implNote Runs in O(1) time.
      */
     public HuffmanCodeTable getCodeTable() {
         return codeTable;
@@ -143,6 +157,8 @@ public final class HuffmanCompressionResult {
      * Returns the encoded binary representation.
      *
      * @return the compressed bit sequence
+     *
+     * @implNote Runs in O(1) time.
      */
     public String getEncodedBits() {
         return encodedBits;
@@ -152,6 +168,8 @@ public final class HuffmanCompressionResult {
      * Returns the decoded event sequence.
      *
      * @return the reconstructed event sequence
+     *
+     * @implNote Runs in O(1) time.
      */
     public String getDecodedEventLog() {
         return decodedEventLog;
@@ -161,6 +179,8 @@ public final class HuffmanCompressionResult {
      * Returns the compression statistics.
      *
      * @return the compression statistics
+     *
+     * @implNote Runs in O(1) time.
      */
     public HuffmanCompressionStats getCompressionStats() {
         return compressionStats;

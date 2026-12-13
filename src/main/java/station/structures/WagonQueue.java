@@ -12,7 +12,6 @@ import station.interfaces.WagonQueueADT;
  * and removed from the front, preserving their insertion order.</p>
  */
 public class WagonQueue implements WagonQueueADT {
-
     private final WagonLinkedList wagons;
 
     /**
@@ -27,6 +26,8 @@ public class WagonQueue implements WagonQueueADT {
      *
      * @param wagon the wagon node to add
      * @throws NullPointerException if wagon is null
+     *
+     * @implNote Runs in O(1) time.
      */
     @Override
     public void enqueue(WagonNode wagon) {
@@ -38,6 +39,8 @@ public class WagonQueue implements WagonQueueADT {
      *
      * @return the removed wagon node
      * @throws NoSuchElementException if the queue is empty
+     *
+     * @implNote Runs in O(1) time.
      */
     @Override
     public WagonNode dequeue() {
@@ -48,6 +51,8 @@ public class WagonQueue implements WagonQueueADT {
      * Returns the wagon at the front without removing it.
      *
      * @return the front wagon node, or null if the queue is empty
+     *
+     * @implNote Runs in O(1) time.
      */
     @Override
     public WagonNode peek() {
@@ -58,6 +63,8 @@ public class WagonQueue implements WagonQueueADT {
      * Checks whether the queue contains no wagons.
      *
      * @return true if the queue is empty; false otherwise
+     *
+     * @implNote Runs in O(1) time.
      */
     @Override
     public boolean isEmpty() {
@@ -68,6 +75,8 @@ public class WagonQueue implements WagonQueueADT {
      * Returns the number of wagons currently in the queue.
      *
      * @return the current number of wagons
+     *
+     * @implNote Runs in O(1) time.
      */
     @Override
     public int size() {
@@ -76,6 +85,8 @@ public class WagonQueue implements WagonQueueADT {
 
     /**
      * Removes all wagons from the queue and detaches their nodes.
+     *
+     * @implNote Runs in O(n) time.
      */
     @Override
     public void clear() {

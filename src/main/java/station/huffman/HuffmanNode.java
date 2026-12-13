@@ -89,6 +89,8 @@ public class HuffmanNode {
      * @param creationOrder the node's creation sequence number
      * @return the newly created leaf node
      * @throws IllegalArgumentException if any argument is invalid
+     *
+     * @implNote Runs in O(1) time.
      */
     public static HuffmanNode leaf(char symbol, long frequency, long creationOrder) {
         return new HuffmanNode(symbol, frequency, creationOrder, null, null);
@@ -109,6 +111,8 @@ public class HuffmanNode {
      * @throws NullPointerException     if either child is null
      * @throws IllegalArgumentException if the creation order is invalid
      * @throws ArithmeticException      if the combined frequency overflows
+     *
+     * @implNote Runs in O(1) time.
      */
     public static HuffmanNode parent(HuffmanNode left, HuffmanNode right, long creationOrder) {
         Objects.requireNonNull(left, "Left child must not be null.");

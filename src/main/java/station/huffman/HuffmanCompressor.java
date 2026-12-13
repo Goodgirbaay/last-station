@@ -45,6 +45,12 @@ public final class HuffmanCompressor {
      *         fails
      * @throws ArithmeticException if an intermediate frequency or
      *         bit-count calculation overflows
+     *
+     * @implNote Runs in O(L + B + k^2) time, including tree construction,
+     * code generation, encoding, decoding, and result validation.
+     * Uses O(L + B + k^2) auxiliary and result storage, where L is the
+     * original event count, B is the encoded bit count, and k is the
+     * number of distinct symbols.
      */
     public HuffmanCompressionResult compress(String eventLog) {
         Objects.requireNonNull(eventLog, "Event log must not be null.");

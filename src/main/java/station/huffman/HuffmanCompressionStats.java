@@ -51,9 +51,12 @@ public final class HuffmanCompressionStats {
      *         unsupported symbols, the encoded string contains invalid
      *         bits, or the lengths are inconsistent
      * @throws ArithmeticException if the original bit count overflows
+     *
+     * @implNote Runs in O(L + B) time because the original event
+     * sequence and encoded bit string are validated sequentially.
+     * Requires O(1) additional space.
      */
     public HuffmanCompressionStats(String eventLog, String encodedBits) {
-
         Objects.requireNonNull(eventLog, "Event log must not be null.");
 
         Objects.requireNonNull(encodedBits, "Encoded bit string must not be null.");
@@ -80,6 +83,8 @@ public final class HuffmanCompressionStats {
      * Returns the number of events in the original sequence.
      *
      * @return the original event count
+     *
+     * @implNote Runs in O(1) time.
      */
     public long getOriginalEventCount() {
         return originalEventCount;
@@ -89,6 +94,8 @@ public final class HuffmanCompressionStats {
      * Returns the size of the original representation in bits.
      *
      * @return the original bit count
+     *
+     * @implNote Runs in O(1) time.
      */
     public long getOriginalBitCount() {
         return originalBitCount;
@@ -98,6 +105,8 @@ public final class HuffmanCompressionStats {
      * Returns the size of the compressed representation in bits.
      *
      * @return the compressed bit count
+     *
+     * @implNote Runs in O(1) time.
      */
     public long getCompressedBitCount() {
         return compressedBitCount;
@@ -111,6 +120,8 @@ public final class HuffmanCompressionStats {
      * is larger than the original representation.</p>
      *
      * @return original bit count minus compressed bit count
+     *
+     * @implNote Runs in O(1) time.
      */
     public long getBitDifference() {
         return originalBitCount - compressedBitCount;
@@ -120,6 +131,8 @@ public final class HuffmanCompressionStats {
      * Indicates whether compression metrics can be calculated.
      *
      * @return true if the original event sequence is non-empty
+     *
+     * @implNote Runs in O(1) time.
      */
     public boolean hasCompressionRatio() {
         return originalBitCount > 0;
@@ -130,6 +143,8 @@ public final class HuffmanCompressionStats {
      *
      * @return compressed bit count divided by original bit count
      * @throws IllegalStateException if the original sequence is empty
+     *
+     * @implNote Runs in O(1) time.
      */
     public double getCompressionRatio() {
         ensureCompressionRatioAvailable();
@@ -143,6 +158,8 @@ public final class HuffmanCompressionStats {
      * @return the percentage reduction, which may be negative
      *         when encoding increases the storage size
      * @throws IllegalStateException if the original sequence is empty
+     *
+     * @implNote Runs in O(1) time.
      */
     public double getSpaceReductionPercentage() {
         ensureCompressionRatioAvailable();
@@ -154,9 +171,10 @@ public final class HuffmanCompressionStats {
      * Ensures that compression metrics are defined.
      *
      * @throws IllegalStateException if the original sequence is empty
+     *
+     * @implNote Runs in O(1) time.
      */
     private void ensureCompressionRatioAvailable() {
-
         if (!hasCompressionRatio()) {
             throw new IllegalStateException("Compression metrics are unavailable for an empty event log.");
         }
@@ -167,6 +185,8 @@ public final class HuffmanCompressionStats {
      *
      * @param eventLog the event sequence to validate
      * @throws IllegalArgumentException if an unsupported symbol is found
+     *
+     * @implNote Runs in O(L) time, where L is the event-log length.
      */
     private void validateEventLog(String eventLog) {
         for (int i = 0; i < eventLog.length(); i++) {
@@ -184,6 +204,8 @@ public final class HuffmanCompressionStats {
      * @param encodedBits the encoded representation
      * @throws IllegalArgumentException if a character other than 0 or 1
      *         is encountered
+     *
+     * @implNote Runs in O(B) time, where B is the encoded bit count.
      */
     private void validateEncodedBits(String encodedBits) {
         for (int i = 0; i < encodedBits.length(); i++) {

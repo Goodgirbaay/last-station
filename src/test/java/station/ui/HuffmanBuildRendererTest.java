@@ -4,7 +4,6 @@ import station.huffman.HuffmanBuildResult;
 import station.huffman.HuffmanTreeBuilder;
 
 public class HuffmanBuildRendererTest {
-
     public static void main(String[] args) {
 
         HuffmanTreeBuilder builder = new HuffmanTreeBuilder();
@@ -41,6 +40,13 @@ public class HuffmanBuildRendererTest {
         assertContains(report, "Remaining trees: 1");
 
         assertContains(report, "Final Huffman tree:");
+
+        assertContains(report, "Minimum-selection strategy:");
+        assertContains(report, "removeMin() scans all k active roots");
+        assertContains(report, "Time and space complexity:");
+        assertContains(report, "All k - 1 merges: O(k^2)");
+        assertContains(report, "Complete construction: O(L + k^2)");
+        assertContains(report, "Auxiliary storage: O(k)");
 
         System.out.println("[PASS] Multiple-symbol rendering");
     }
