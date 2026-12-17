@@ -17,16 +17,16 @@ The implementation is divided into packages by responsibility. It is not a frame
 
 ## 2. Package responsibilities
 
-| Package | Main responsibility | Principal classes |
-|---|---|---|
-| `station.app` | Program entry point, startup configuration, console input loop, screen clearing, and dashboard refresh | `Main` |
-| `station.commands` | Command parsing, argument validation, command dispatch, and user-facing command output | `CommandProcessor` |
-| `station.engine` | Station state, wagon movement, capacity checks, ID registration, event logging, searching, snapshots, and shutdown | `StationEngine` |
-| `station.interfaces` | Abstract Data Type (ADT) contracts for the custom structures | `LinkedListADT`, `WagonQueueADT`, `WagonStackADT`, `IdRegistryADT` |
-| `station.structures` | Concrete linked structures, wagon nodes, and the unique-ID registry | `WagonNode`, `WagonLinkedList`, `WagonQueue`, `WagonStack`, `IdRegistry` |
-| `station.model` | Data objects returned by station operations and used by the presentation layer | `WagonSearchResult`, `StationSnapshot` |
-| `station.huffman` | Frequency counting, Huffman tree construction, code generation, encoding, decoding, validation, and statistics | `HuffmanNode`, `HuffmanForest`, `HuffmanTreeBuilder`, `HuffmanCompressor`, and related result/helper classes |
-| `station.ui` | Text rendering for the station dashboard and Huffman reports | `StationRenderer`, `HuffmanBuildRenderer`, `HuffmanCompressionRenderer` |
+| Package              | Main responsibility                                                                                                | Principal classes                                                                                            |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `station.app`        | Program entry point, startup configuration, console input loop, screen clearing, and dashboard refresh             | `Main`                                                                                                       |
+| `station.commands`   | Command parsing, argument validation, command dispatch, and user-facing command output                             | `CommandProcessor`                                                                                           |
+| `station.engine`     | Station state, wagon movement, capacity checks, ID registration, event logging, searching, snapshots, and shutdown | `StationEngine`                                                                                              |
+| `station.interfaces` | Abstract Data Type (ADT) contracts for the custom structures                                                       | `LinkedListADT`, `WagonQueueADT`, `WagonStackADT`, `IdRegistryADT`                                           |
+| `station.structures` | Concrete linked structures, wagon nodes, and the unique-ID registry                                                | `WagonNode`, `WagonLinkedList`, `WagonQueue`, `WagonStack`, `IdRegistry`                                     |
+| `station.model`      | Data objects returned by station operations and used by the presentation layer                                     | `WagonSearchResult`, `StationSnapshot`                                                                       |
+| `station.huffman`    | Frequency counting, Huffman tree construction, code generation, encoding, decoding, validation, and statistics     | `HuffmanNode`, `HuffmanForest`, `HuffmanTreeBuilder`, `HuffmanCompressor`, and related result/helper classes |
+| `station.ui`         | Text rendering for the station dashboard and Huffman reports                                                       | `StationRenderer`, `HuffmanBuildRenderer`, `HuffmanCompressionRenderer`                                      |
 
 ## 3. Main component relationships
 

@@ -44,8 +44,8 @@ public final class HuffmanCodeTable {
 
         if (codes.length != SYMBOL_COUNT) {
             throw new IllegalArgumentException(
-                    "Exactly six code entries are required.");
-        }
+                "Exactly six code entries are required.");
+            }
 
         this.codes = codes.clone();
 

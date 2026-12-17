@@ -22,7 +22,6 @@ import station.structures.WagonStack;
  * </p>
  */
 public class StationEngine {
-
     private final WagonQueue inputQueue;
     private final WagonQueue outputQueue;
     private final WagonStack sidingStack;
@@ -39,7 +38,6 @@ public class StationEngine {
      * @param maxWeight maximum total weight allowed in the siding
      */
     public StationEngine(int maxWagons, long maxWeight) {
-
         inputQueue = new WagonQueue();
         outputQueue = new WagonQueue();
         sidingStack = new WagonStack(maxWagons, maxWeight);

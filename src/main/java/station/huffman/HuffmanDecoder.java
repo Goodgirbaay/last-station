@@ -42,7 +42,6 @@ public final class HuffmanDecoder {
      * output, where L is the number of decoded symbols.
      */
     public String decode(String encodedBits, HuffmanNode root) {
-
         Objects.requireNonNull(
                 encodedBits,
                 "Encoded bit string must not be null.");
@@ -64,9 +63,7 @@ public final class HuffmanDecoder {
          * Its only valid code is 0.
          */
         if (root.isLeaf()) {
-
             for (int i = 0; i < encodedBits.length(); i++) {
-
                 char bit = encodedBits.charAt(i);
 
                 if (bit != '0') {
@@ -86,7 +83,6 @@ public final class HuffmanDecoder {
         HuffmanNode current = root;
 
         for (int i = 0; i < encodedBits.length(); i++) {
-
             char bit = encodedBits.charAt(i);
 
             if (bit == '0') {
